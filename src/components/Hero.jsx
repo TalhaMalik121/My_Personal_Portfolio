@@ -277,15 +277,23 @@ export default function Hero({ start = true }) {
               className="relative w-full lg:max-w-[19rem] xl:max-w-[21rem]"
               data-cursor="Hello"
             >
+              {/* ambient glow behind the card */}
+              <motion.div
+                aria-hidden
+                initial={{ opacity: 0 }}
+                animate={{ opacity: start ? 1 : 0 }}
+                transition={{ duration: 2, ease: EASE, delay: 1 }}
+                className="pointer-events-none absolute -inset-6 -z-10 rounded-[3rem] bg-[radial-gradient(closest-side,rgba(51,85,255,0.20),rgba(139,92,246,0.10)_60%,transparent)] blur-2xl"
+              />
               {/* offset outline echoing the frame */}
               <motion.div
                 aria-hidden
                 initial={{ opacity: 0, scale: 0.94 }}
                 animate={start ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.94 }}
                 transition={{ duration: 1.6, ease: EASE, delay: 0.9 }}
-                className="absolute -inset-1.5 hidden rounded-[2.1rem] border border-ink/10 sm:block lg:-inset-3 lg:rounded-[2.6rem]"
+                className="absolute -inset-1.5 rounded-[2.1rem] border border-ink/10 bg-surface/40 lg:-inset-3 lg:rounded-[2.6rem]"
               />
-              <div className="group relative h-[calc(100svh-22.5rem)] max-h-[30rem] min-h-[15rem] overflow-hidden rounded-[1.75rem] border sm:aspect-[4/5] sm:h-auto sm:max-h-none sm:min-h-0 border-ink/10 bg-ink shadow-[0_30px_70px_-30px_rgba(20,24,60,0.45)] lg:rounded-[2rem]">
+              <div className="group relative h-[calc(100svh-22.5rem)] max-h-[30rem] min-h-[15rem] overflow-hidden rounded-[1.75rem] border sm:aspect-[4/5] sm:h-auto sm:max-h-none sm:min-h-0 border-ink/10 bg-ink shadow-[0_1px_0_rgba(255,255,255,0.6),0_40px_80px_-35px_rgba(20,24,60,0.55),0_12px_30px_-18px_rgba(20,24,60,0.35)] lg:rounded-[2rem]">
                 <motion.div
                   initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
                   animate={{ clipPath: start ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)" }}
@@ -306,14 +314,27 @@ export default function Hero({ start = true }) {
                     className="pointer-events-none absolute inset-0 opacity-0 mix-blend-overlay transition-opacity duration-700 group-hover:opacity-100"
                   />
                 </motion.div>
+                {/* inner hairline highlight */}
+                <div aria-hidden className="pointer-events-none absolute inset-0 z-10 rounded-[inherit] ring-1 ring-inset ring-white/10" />
+                {/* one-off light sweep after the reveal */}
+                <motion.div
+                  aria-hidden
+                  initial={{ x: "-130%" }}
+                  animate={start ? { x: "130%" } : { x: "-130%" }}
+                  transition={{ duration: 1.6, ease: [0.65, 0, 0.35, 1], delay: 2 }}
+                  className="pointer-events-none absolute inset-y-0 left-0 z-10 w-full bg-[linear-gradient(105deg,transparent_35%,rgba(255,255,255,0.16)_50%,transparent_65%)]"
+                />
                 <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={start ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
                   transition={{ duration: 1, ease: EASE, delay: 1.4 }}
-                  className="absolute inset-x-0 bottom-0 hidden items-end justify-between gap-2 whitespace-nowrap p-4 lg:flex lg:p-5"
+                  className="absolute inset-x-0 bottom-0 z-20 hidden items-end justify-between gap-2 p-4 lg:flex"
                 >
-                  <span className="label !text-[11px] !text-white">AI Engineer</span>
-                  <span className="label flex items-center gap-2 !text-[11px] !text-white/70">
+                  <span className="flex items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-white/10 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-white backdrop-blur-md">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#7f97ff]" />
+                    AI Engineer
+                  </span>
+                  <span className="flex items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-white/10 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-white backdrop-blur-md">
                     <span className="h-1.5 w-1.5 animate-pulse-soft rounded-full bg-emerald-400" />
                     Open to work
                   </span>
@@ -323,10 +344,13 @@ export default function Hero({ start = true }) {
                   initial={{ opacity: 0, y: 12 }}
                   animate={start ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
                   transition={{ duration: 1.1, ease: EASE, delay: 1.3 }}
-                  className="absolute inset-x-0 bottom-0 flex items-center justify-between p-5 font-mono text-[11px] uppercase tracking-[0.16em] sm:hidden"
+                  className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-between p-4 sm:hidden"
                 >
-                  <span className="whitespace-nowrap text-white">AI Engineer</span>
-                  <span className="whitespace-nowrap text-white/70">Web &amp; Mobile</span>
+                  <span className="flex items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-white/10 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-white backdrop-blur-md">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#7f97ff]" />
+                    AI Engineer
+                  </span>
+                  <span className="flex items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-white/10 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-white backdrop-blur-md">Web &amp; Mobile</span>
                 </motion.div>
               </div>
             </motion.div>
