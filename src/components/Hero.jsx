@@ -215,8 +215,11 @@ export default function Hero({ start = true }) {
       <motion.div initial="hidden" animate={state} className="container-x relative z-10 flex flex-1 flex-col">
         {/* Meta row */}
         <motion.div style={isDesktop ? { opacity: fadeOut } : undefined} className="grid grid-cols-2 items-center gap-4 lg:grid-cols-12 lg:gap-6">
-          <motion.span variants={fade} custom={0} className="label whitespace-nowrap lg:col-span-4">
-            <span className="lg:hidden">Portfolio ©{new Date().getFullYear()}</span>
+          <motion.span variants={fade} custom={0} className="label order-2 justify-self-end whitespace-nowrap sm:order-none sm:justify-self-auto lg:col-span-4">
+            <span className="tabular-nums sm:hidden">
+              PK&nbsp;·&nbsp;<span className="text-ink"><LocalTime /></span>
+            </span>
+            <span className="hidden sm:inline lg:hidden">Portfolio ©{new Date().getFullYear()}</span>
             <span className="hidden lg:inline">AI Engineer &amp; Software Engineer</span>
           </motion.span>
           <motion.span variants={fade} custom={1} className="label hidden lg:col-span-5 lg:block">
@@ -225,7 +228,7 @@ export default function Hero({ start = true }) {
           <motion.span
             variants={fade}
             custom={2}
-            className="flex items-center gap-2 justify-self-end whitespace-nowrap rounded-full border border-emerald-600/20 bg-emerald-500/10 py-1.5 pl-2.5 pr-3 font-mono text-[10px] uppercase tracking-[0.16em] text-emerald-800 lg:col-span-3 lg:text-[11px]"
+            className="order-1 flex items-center gap-2 justify-self-start whitespace-nowrap rounded-full sm:order-none sm:justify-self-end border border-emerald-600/20 bg-emerald-500/10 py-1.5 pl-2.5 pr-3 font-mono text-[10px] uppercase tracking-[0.16em] text-emerald-800 lg:col-span-3 lg:text-[11px]"
           >
             <span className="relative flex h-2 w-2">
               <span className="absolute inset-0 animate-ping rounded-full bg-emerald-500/60" />
@@ -236,11 +239,11 @@ export default function Hero({ start = true }) {
         </motion.div>
 
         {/* Name + portrait */}
-        <div className="mt-auto grid grid-cols-12 items-end gap-x-4 gap-y-5 pt-6 sm:gap-x-8 sm:gap-y-8 lg:gap-6 lg:pt-8">
+        <div className="mt-auto grid grid-cols-12 items-end gap-x-4 gap-y-4 pt-5 sm:gap-x-8 sm:pt-6 sm:gap-y-8 lg:gap-6 lg:pt-8">
           <motion.h1
             ref={nameRef}
             style={isDesktop ? { y: nameY } : undefined}
-            className="relative z-10 col-span-12 flex flex-wrap gap-x-[0.24em] text-[clamp(2.3rem,10.4vw,6rem)] font-medium leading-[0.92] tracking-tightest lg:col-span-8 lg:block lg:text-[clamp(3.6rem,11vw,11rem)]"
+            className="relative z-10 order-2 col-span-12 mt-1 flex flex-wrap sm:order-none sm:mt-0 gap-x-[0.24em] text-[clamp(2.3rem,10.4vw,6rem)] font-medium leading-[0.92] tracking-tightest lg:col-span-8 lg:block lg:text-[clamp(3.6rem,11vw,11rem)]"
           >
             <span className="sr-only">Muhammad Talha, AI Engineer: machine learning, LLMs, RAG and computer vision</span>
             <motion.span aria-hidden style={isDesktop ? { x: line1X } : undefined} className="block overflow-hidden pb-[0.06em]">
@@ -265,8 +268,8 @@ export default function Hero({ start = true }) {
             </motion.span>
           </motion.h1>
 
-          {/* Portrait — arch shape */}
-          <motion.div style={isDesktop ? { y: portraitY } : undefined} className="col-span-12 flex sm:col-span-6 lg:col-span-4 lg:justify-end">
+          {/* Portrait — rounded square */}
+          <motion.div style={isDesktop ? { y: portraitY } : undefined} className="order-1 col-span-12 flex sm:order-none sm:col-span-6 lg:col-span-4 lg:justify-end">
             <motion.div
               onMouseMove={onTilt}
               onMouseLeave={resetTilt}
@@ -274,15 +277,15 @@ export default function Hero({ start = true }) {
               className="relative w-full lg:max-w-[19rem] xl:max-w-[21rem]"
               data-cursor="Hello"
             >
-              {/* offset outline echoing the arch */}
+              {/* offset outline echoing the frame */}
               <motion.div
                 aria-hidden
                 initial={{ opacity: 0, scale: 0.94 }}
                 animate={start ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.94 }}
                 transition={{ duration: 1.6, ease: EASE, delay: 0.9 }}
-                className="absolute -inset-1.5 rounded-b-[1.6rem] rounded-tl-[50%_40%] rounded-tr-[50%_40%] border border-ink/10 lg:-inset-3 lg:rounded-b-[2.4rem]"
+                className="absolute -inset-1.5 hidden rounded-[2.1rem] border border-ink/10 sm:block lg:-inset-3 lg:rounded-[2.6rem]"
               />
-              <div className="group relative aspect-[5/6] overflow-hidden sm:aspect-[4/5] rounded-b-[1.25rem] rounded-tl-[50%_40%] rounded-tr-[50%_40%] border border-ink/10 bg-ink shadow-[0_30px_70px_-30px_rgba(20,24,60,0.45)] lg:rounded-b-[2rem]">
+              <div className="group relative h-[calc(100svh-22.5rem)] max-h-[30rem] min-h-[15rem] overflow-hidden rounded-[1.75rem] border sm:aspect-[4/5] sm:h-auto sm:max-h-none sm:min-h-0 border-ink/10 bg-ink shadow-[0_30px_70px_-30px_rgba(20,24,60,0.45)] lg:rounded-[2rem]">
                 <motion.div
                   initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
                   animate={{ clipPath: start ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)" }}
@@ -294,7 +297,7 @@ export default function Hero({ start = true }) {
                     alt="Muhammad Talha — AI Engineer and Software Engineer"
                     fetchpriority="high"
                     style={{ scale: imgScale }}
-                    className={`h-full w-full object-cover object-[50%_18%] grayscale transition-[filter] duration-[1.6s] ease-expo group-hover:grayscale-0 ${warm ? "[@media(hover:none)]:grayscale-0" : ""}`}
+                    className={`h-full w-full object-cover object-[50%_22%] sm:object-[50%_18%] grayscale transition-[filter] duration-[1.6s] ease-expo group-hover:grayscale-0 ${warm ? "sm:[@media(hover:none)]:grayscale-0" : ""}`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent sm:from-black/75 sm:via-black/0" />
                   <motion.div
@@ -320,44 +323,55 @@ export default function Hero({ start = true }) {
                   initial={{ opacity: 0, y: 12 }}
                   animate={start ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
                   transition={{ duration: 1.1, ease: EASE, delay: 1.3 }}
-                  className="absolute inset-x-0 bottom-0 p-5 sm:hidden"
+                  className="absolute inset-x-0 bottom-0 flex items-center justify-between p-5 font-mono text-[11px] uppercase tracking-[0.16em] sm:hidden"
                 >
-                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em]">
-                    <span className="whitespace-nowrap text-white">AI Engineer</span>
-                    <span className="whitespace-nowrap tabular-nums text-white/60">
-                      PK · <LocalTime />
-                    </span>
-                  </div>
-                  <p className="mt-2.5 text-[17px] leading-snug text-white">
-                    I build intelligent software and ship it through modern <span className="font-serif text-[19px] italic">web &amp; app</span> development.
-                  </p>
+                  <span className="whitespace-nowrap text-white">AI Engineer</span>
+                  <span className="whitespace-nowrap text-white/70">Web &amp; Mobile</span>
                 </motion.div>
               </div>
             </motion.div>
           </motion.div>
 
-          {/* Tablet: intro beside the portrait */}
-          <motion.div variants={fade} custom={0} className="hidden flex-col justify-end self-stretch sm:col-span-6 sm:flex lg:hidden">
-            <p className="font-mono text-[11px] uppercase leading-relaxed tracking-[0.18em] text-muted">
-              AI Engineer
-              <br />
-              <span className="text-ink">+ Software Engineer</span>
-            </p>
-            <p className="mt-5 text-[clamp(1.25rem,3vw,1.6rem)] leading-snug tracking-tight text-ink">
-              I build intelligent software and ship it through modern <span className="text-serif-hl">web &amp; app</span> development.
-            </p>
-            <p className="mt-5 text-[15px] leading-relaxed text-muted">
-              Machine learning, LLMs, RAG and computer vision, shipped through FastAPI backends and React interfaces.
-            </p>
-            <p className="label mt-6">
-              Based in Pakistan&nbsp;·&nbsp;<span className="text-ink"><LocalTime /></span>
-            </p>
+          {/* Phone: intro below the name */}
+          <motion.p variants={fade} custom={1} className="order-3 col-span-12 -mt-2 text-[15px] leading-snug text-muted sm:hidden">
+            I build intelligent software and ship it through modern <span className="text-serif-hl text-[1.1em] text-ink">web &amp; app</span> development.
+          </motion.p>
+
+          {/* Tablet: intro + actions beside the portrait, aligned to its top and bottom */}
+          <motion.div variants={fade} custom={0} className="hidden flex-col justify-between self-stretch py-1 sm:col-span-6 sm:flex lg:hidden">
+            <div>
+              <p className="label">
+                AI Engineer <span className="text-ink">+ Software Engineer</span>
+              </p>
+              <p className="mt-5 text-[clamp(1.3rem,3.1vw,1.7rem)] leading-snug tracking-tight text-ink">
+                I build intelligent software and ship it through modern <span className="text-serif-hl">web &amp; app</span> development.
+              </p>
+              <p className="mt-4 hidden text-[15px] leading-relaxed text-muted md:block">
+                Machine learning, LLMs, RAG and computer vision, shipped through FastAPI backends and React interfaces.
+              </p>
+            </div>
+            <div>
+              <p className="label mb-4">
+                Based in Pakistan&nbsp;·&nbsp;<span className="text-ink"><LocalTime /></span>
+              </p>
+              <div className="grid gap-3 md:grid-cols-2">
+                <a href="/Muhammad_Talha_Resume.pdf" download="Muhammad_Talha_Resume.pdf" className="roll-group btn-primary group w-full !px-4">
+                  <span className="absolute inset-0 origin-bottom scale-y-0 bg-accent transition-transform duration-700 ease-expo group-hover:scale-y-100" />
+                  <span className="relative">Resume</span>
+                  <Download size={16} className="relative" />
+                </a>
+                <a href="#contact" className="roll-group btn-ghost group w-full bg-surface/60 !px-4 backdrop-blur">
+                  <span className="relative whitespace-nowrap">Get in touch</span>
+                  <ArrowUpRight size={16} className="relative" />
+                </a>
+              </div>
+            </div>
           </motion.div>
         </div>
 
         {/* Bottom row */}
-        <motion.div style={isDesktop ? { opacity: fadeOut } : undefined} className="mt-8 grid gap-9 border-t border-line pt-7 sm:mt-10 sm:grid-cols-2 sm:gap-x-10 lg:mt-12 lg:grid-cols-12 lg:gap-6">
-          <motion.div variants={fade} custom={1} className="lg:order-2 lg:col-span-5">
+        <motion.div style={isDesktop ? { opacity: fadeOut } : undefined} className="mt-5 grid gap-9 border-t border-line pt-5 sm:mt-10 sm:grid-cols-2 sm:items-end sm:gap-x-10 sm:pt-7 lg:mt-12 lg:items-stretch lg:grid-cols-12 lg:gap-6">
+          <motion.div variants={fade} custom={1} className="sm:hidden lg:order-2 lg:col-span-5 lg:block">
             <p className="hidden max-w-md text-base leading-relaxed text-muted lg:block">
               AI Engineer building production-ready machine learning: deep learning, NLP & LLMs, RAG chatbots, computer vision and agentic AI,
               shipped through FastAPI backends and React interfaces.
@@ -397,21 +411,21 @@ export default function Hero({ start = true }) {
               </AnimatePresence>
             </div>
 
-            <dl className="mt-7 grid grid-cols-3 border-t border-line lg:max-w-sm">
+            <dl className="mt-7 grid grid-cols-3 border-t border-line sm:max-w-md lg:max-w-sm">
               {STATS.map((st) => (
                 <div key={st.label} className="border-r border-line pr-3 pt-4 last:border-r-0 [&:not(:first-child)]:pl-4">
                   <dt className="sr-only">{st.label}</dt>
                   <dd className="text-2xl font-medium leading-none tracking-tight text-ink lg:text-[1.7rem]">
                     {start ? <Counter to={st.value} suffix={st.suffix} decimals={st.decimals ?? 0} duration={2.4} /> : "0"}
                   </dd>
-                  <p className="label mt-2 !text-[10px]">{st.label}</p>
+                  <p className="label mt-2 whitespace-nowrap !text-[10px]">{st.label}</p>
                 </div>
               ))}
             </dl>
           </motion.div>
 
-          <motion.div variants={fade} custom={2} className="order-3 flex items-end justify-between gap-8 sm:col-span-2 lg:col-span-3 lg:justify-end">
-            <ul className="flex gap-5 lg:flex-col lg:items-end lg:gap-2.5">
+          <motion.div variants={fade} custom={2} className="order-3 flex items-end justify-between gap-8 sm:justify-end lg:col-span-3">
+            <ul className="flex gap-5 sm:flex-col sm:items-end sm:gap-2.5">
               {SOCIAL_LINKS.map((s) => (
                 <li key={s.label}>
                   <a href={s.href} target="_blank" rel="noopener noreferrer" className="roll-group group flex items-center gap-1.5 text-sm text-muted transition-colors duration-500 hover:text-ink">
