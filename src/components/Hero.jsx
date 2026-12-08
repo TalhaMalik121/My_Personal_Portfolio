@@ -28,7 +28,7 @@ const fade = {
 const STATS = [
   { value: 3, suffix: "+", label: "Years coding" },
   { value: 10, suffix: "+", label: "Projects" },
-  { value: 3.77, decimals: 2, label: "CGPA" },
+  { value: 4, suffix: "+", label: "AI apps" },
 ];
 
 /** Circular text badge that spins constantly and speeds up with scroll. */
@@ -53,7 +53,7 @@ function ScrollBadge() {
             <textPath href="#badge-circle">{text}</textPath>
           </text>
         </motion.svg>
-        <span className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border border-white/15 text-ink transition-colors duration-500 group-hover:text-background">
+        <span className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border border-ink/15 text-ink transition-colors duration-500 group-hover:text-background">
           <span className="absolute inset-0 origin-bottom scale-y-0 rounded-full bg-ink transition-transform duration-500 ease-expo group-hover:scale-y-100" />
           <ArrowDown size={16} className="relative transition-transform duration-500 ease-expo group-hover:translate-y-0.5" />
         </span>
@@ -156,6 +156,14 @@ export default function Hero({ start = true }) {
   const portraitY = useTransform(p, [0, 1], ["0%", "-12%"]);
 
   const state = start ? "visible" : "hidden";
+
+  // On touch screens (no hover) the portrait warms into colour once the intro settles
+  const [warm, setWarm] = useState(false);
+  useEffect(() => {
+    if (!start) return;
+    const t = setTimeout(() => setWarm(true), 2200);
+    return () => clearTimeout(t);
+  }, [start]);
   const isDesktop = useIsDesktop();
 
   // Variable-font weight follows the cursor across the name
@@ -167,7 +175,28 @@ export default function Hero({ start = true }) {
   const ly = useMotionValue(-1000);
   const slx = useSpring(lx, { stiffness: 60, damping: 20 });
   const sly = useSpring(ly, { stiffness: 60, damping: 20 });
-  const glow = useMotionTemplate`radial-gradient(520px circle at ${slx}px ${sly}px, rgba(157,180,255,0.10), rgba(196,181,253,0.05) 40%, transparent 70%)`;
+  const glow = useMotionTemplate`radial-gradient(520px circle at ${slx}px ${sly}px, rgba(51,85,255,0.09), rgba(168,85,247,0.05) 40%, transparent 70%)`;
+  // Portrait: 3D tilt + moving glare (desktop pointers only)
+  const tx = useMotionValue(0);
+  const ty = useMotionValue(0);
+  const stx = useSpring(tx, { stiffness: 150, damping: 18, mass: 0.5 });
+  const sty = useSpring(ty, { stiffness: 150, damping: 18, mass: 0.5 });
+  const tiltY = useTransform(stx, [-0.5, 0.5], [-9, 9]);
+  const tiltX = useTransform(sty, [-0.5, 0.5], [7, -7]);
+  const gx = useTransform(stx, [-0.5, 0.5], [0, 100]);
+  const gy = useTransform(sty, [-0.5, 0.5], [0, 100]);
+  const glare = useMotionTemplate`radial-gradient(circle at ${gx}% ${gy}%, rgba(255,255,255,0.28), rgba(255,255,255,0) 55%)`;
+  const onTilt = (e) => {
+    if (!isDesktop) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    tx.set((e.clientX - r.left) / r.width - 0.5);
+    ty.set((e.clientY - r.top) / r.height - 0.5);
+  };
+  const resetTilt = () => {
+    tx.set(0);
+    ty.set(0);
+  };
+
   const onMove = (e) => {
     const r = ref.current.getBoundingClientRect();
     lx.set(e.clientX - r.left);
@@ -175,16 +204,17 @@ export default function Hero({ start = true }) {
   };
 
   return (
-    <section id="home" ref={ref} onMouseMove={onMove} className="relative flex flex-col overflow-hidden pb-12 pt-20 md:min-h-[100svh] md:pb-8 md:pt-24">
+    <section id="home" ref={ref} onMouseMove={onMove} className="relative flex flex-col overflow-hidden pb-14 pt-[4.75rem] md:min-h-[100svh] md:pb-8 md:pt-24">
       <motion.div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: glow }} />
-      <DotGrid className="absolute inset-0 h-full w-full" />
-      {/* Soft light + vignette */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(255,255,255,0.07),transparent_70%)]" />
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,#09090b_95%)]" />
+      <DotGrid className="absolute inset-0 h-full w-full [mask-image:radial-gradient(ellipse_80%_70%_at_50%_40%,#000_30%,transparent_85%)]" />
+      {/* Soft accent wash + vignette */}
+      <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[36rem] w-[56rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(51,85,255,0.10),transparent)] blur-2xl" />
+      <div aria-hidden className="pointer-events-none absolute -right-40 bottom-0 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(closest-side,rgba(168,85,247,0.07),transparent)] blur-2xl" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgb(var(--bg))_96%)]" />
 
       <motion.div initial="hidden" animate={state} className="container-x relative z-10 flex flex-1 flex-col">
         {/* Meta row */}
-        <motion.div style={isDesktop ? { opacity: fadeOut } : undefined} className="grid grid-cols-2 gap-4 md:grid-cols-12 md:gap-6">
+        <motion.div style={isDesktop ? { opacity: fadeOut } : undefined} className="grid grid-cols-2 items-center gap-4 md:grid-cols-12 md:gap-6">
           <motion.span variants={fade} custom={0} className="label whitespace-nowrap md:col-span-4">
             <span className="md:hidden">Portfolio ©{new Date().getFullYear()}</span>
             <span className="hidden md:inline">AI Engineer &amp; Software Engineer</span>
@@ -192,20 +222,27 @@ export default function Hero({ start = true }) {
           <motion.span variants={fade} custom={1} className="label hidden md:col-span-5 md:block">
             Based in Pakistan&nbsp;&nbsp;·&nbsp;&nbsp;<span className="text-ink"><LocalTime /></span> PKT
           </motion.span>
-          <motion.span variants={fade} custom={2} className="label flex items-center justify-end gap-2.5 whitespace-nowrap text-ink md:col-span-3">
-            <span className="h-1.5 w-1.5 animate-pulse-soft rounded-full bg-emerald-400" />
+          <motion.span
+            variants={fade}
+            custom={2}
+            className="flex items-center gap-2 justify-self-end whitespace-nowrap rounded-full border border-emerald-600/20 bg-emerald-500/10 py-1.5 pl-2.5 pr-3 font-mono text-[10px] uppercase tracking-[0.16em] text-emerald-800 md:col-span-3 md:text-[11px]"
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inset-0 animate-ping rounded-full bg-emerald-500/60" />
+              <span className="relative h-2 w-2 rounded-full bg-emerald-500" />
+            </span>
             Available for work
           </motion.span>
         </motion.div>
 
         {/* Name + portrait */}
-        <div className="mt-auto grid items-end gap-7 pt-6 md:grid-cols-12 md:gap-6 md:pt-8">
+        <div className="mt-auto grid grid-cols-12 items-end gap-x-4 gap-y-6 pt-7 md:gap-6 md:pt-8">
           <motion.h1
             ref={nameRef}
             style={isDesktop ? { y: nameY } : undefined}
-            className="relative z-10 order-2 text-[clamp(3.6rem,11vw,11rem)] font-medium leading-[0.88] tracking-tightest md:order-1 md:col-span-8"
+            className="relative z-10 col-span-12 text-[clamp(3.3rem,16.5vw,5.75rem)] font-medium leading-[0.88] tracking-tightest md:col-span-8 md:text-[clamp(3.6rem,11vw,11rem)]"
           >
-            <span className="sr-only">Muhammad Talha — AI Engineer and Software Engineer</span>
+            <span className="sr-only">Muhammad Talha, AI Engineer: machine learning, LLMs, RAG and computer vision</span>
             <motion.span aria-hidden style={isDesktop ? { x: line1X } : undefined} className="block overflow-hidden pb-[0.06em]">
               <motion.span variants={line} custom={0} className="text-silver -ml-[0.07em] block">
                 <WeightLetters text="Muhammad" />
@@ -214,6 +251,7 @@ export default function Hero({ start = true }) {
             <motion.span aria-hidden style={isDesktop ? { x: line2X } : undefined} className="flex items-end gap-6 overflow-hidden pb-[0.06em] md:gap-10">
               <motion.span variants={line} custom={1} className="text-silver -ml-[0.05em] block">
                 <WeightLetters text="Talha" />
+                <span className="text-accent">.</span>
               </motion.span>
               <motion.span
                 variants={fade}
@@ -228,17 +266,23 @@ export default function Hero({ start = true }) {
           </motion.h1>
 
           {/* Portrait — arch shape */}
-          <motion.div style={isDesktop ? { y: portraitY } : undefined} className="order-1 flex justify-center md:order-2 md:col-span-4 md:justify-end">
-            <div className="relative w-full max-w-[14rem] sm:max-w-[17rem] md:max-w-[19rem] lg:max-w-[21rem]" data-cursor="Hello">
+          <motion.div style={isDesktop ? { y: portraitY } : undefined} className="col-span-5 flex md:col-span-4 md:justify-end">
+            <motion.div
+              onMouseMove={onTilt}
+              onMouseLeave={resetTilt}
+              style={isDesktop ? { rotateX: tiltX, rotateY: tiltY, transformPerspective: 1000 } : undefined}
+              className="relative w-full md:max-w-[19rem] lg:max-w-[21rem]"
+              data-cursor="Hello"
+            >
               {/* offset outline echoing the arch */}
               <motion.div
                 aria-hidden
                 initial={{ opacity: 0, scale: 0.94 }}
                 animate={start ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.94 }}
                 transition={{ duration: 1.6, ease: EASE, delay: 0.9 }}
-                className="absolute -inset-3 rounded-b-[2.4rem] rounded-t-full border border-white/[0.07]"
+                className="absolute -inset-1.5 rounded-b-[1.6rem] rounded-tl-[50%_40%] rounded-tr-[50%_40%] border border-ink/10 md:-inset-3 md:rounded-b-[2.4rem]"
               />
-              <div className="group relative aspect-[4/5] overflow-hidden rounded-b-[2rem] rounded-t-full border border-white/10 bg-surface shadow-[0_40px_100px_-30px_rgba(157,180,255,0.25)]">
+              <div className="group relative aspect-[4/5] overflow-hidden rounded-b-[1.25rem] rounded-tl-[50%_40%] rounded-tr-[50%_40%] border border-ink/10 bg-ink shadow-[0_30px_70px_-30px_rgba(20,24,60,0.45)] md:rounded-b-[2rem]">
                 <motion.div
                   initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
                   animate={{ clipPath: start ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)" }}
@@ -250,30 +294,72 @@ export default function Hero({ start = true }) {
                     alt="Muhammad Talha — AI Engineer and Software Engineer"
                     fetchpriority="high"
                     style={{ scale: imgScale }}
-                    className="h-full w-full object-cover object-[50%_18%] grayscale transition-[filter] duration-1000 ease-expo group-hover:grayscale-0"
+                    className={`h-full w-full object-cover object-[50%_18%] grayscale transition-[filter] duration-[1.6s] ease-expo group-hover:grayscale-0 ${warm ? "[@media(hover:none)]:grayscale-0" : ""}`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/0 to-transparent" />
+                  <motion.div
+                    aria-hidden
+                    style={{ background: glare }}
+                    className="pointer-events-none absolute inset-0 opacity-0 mix-blend-overlay transition-opacity duration-700 group-hover:opacity-100"
+                  />
                 </motion.div>
                 <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={start ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
                   transition={{ duration: 1, ease: EASE, delay: 1.4 }}
-                  className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 whitespace-nowrap p-4 md:p-5"
+                  className="absolute inset-x-0 bottom-0 hidden items-end justify-between gap-2 whitespace-nowrap p-4 sm:flex md:p-5"
                 >
-                  <span className="label !text-[9px] !text-ink sm:!text-[11px]">AI Engineer</span>
-                  <span className="label flex items-center gap-1.5 !text-[9px] sm:gap-2 sm:!text-[11px]">
+                  <span className="label !text-[11px] !text-white">AI Engineer</span>
+                  <span className="label flex items-center gap-2 !text-[11px] !text-white/70">
                     <span className="h-1.5 w-1.5 animate-pulse-soft rounded-full bg-emerald-400" />
                     Open to work
                   </span>
                 </motion.div>
               </div>
-            </div>
+            </motion.div>
+          </motion.div>
+
+          {/* Mobile-only intro beside the portrait */}
+          <motion.div variants={fade} custom={0} className="col-span-7 flex flex-col justify-end self-stretch md:hidden">
+            <p className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-muted">
+              AI Engineer
+              <br />
+              <span className="text-ink">+ Software Engineer</span>
+            </p>
+            <p className="mt-3 text-[15px] leading-snug text-ink">
+              I build intelligent software and ship it through modern <span className="font-serif text-[17px] italic">web &amp; app</span> development.
+            </p>
+            <p className="label mt-4 !text-[10px]">
+              PK&nbsp;·&nbsp;<span className="text-ink"><LocalTime /></span>
+            </p>
           </motion.div>
         </div>
 
         {/* Bottom row */}
-        <motion.div style={isDesktop ? { opacity: fadeOut } : undefined} className="mt-10 grid gap-10 border-t border-line pt-7 md:mt-12 md:grid-cols-12 md:gap-6">
-          <motion.div variants={fade} custom={0} className="md:col-span-4">
+        <motion.div style={isDesktop ? { opacity: fadeOut } : undefined} className="mt-8 grid gap-9 border-t border-line pt-7 md:mt-12 md:grid-cols-12 md:gap-6">
+          <motion.div variants={fade} custom={1} className="md:order-2 md:col-span-5">
+            <p className="hidden max-w-md text-base leading-relaxed text-muted md:block">
+              AI Engineer building production-ready machine learning: deep learning, NLP & LLMs, RAG chatbots, computer vision and agentic AI,
+              shipped through FastAPI backends and React interfaces.
+            </p>
+            <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center md:mt-7">
+              <Magnetic strength={0.2} className="block sm:inline-block">
+                <a href="/Muhammad_Talha_Resume.pdf" download="Muhammad_Talha_Resume.pdf" className="roll-group btn-primary group w-full !px-4 sm:w-auto sm:!px-6">
+                  <span className="absolute inset-0 origin-bottom scale-y-0 bg-accent transition-transform duration-700 ease-expo group-hover:scale-y-100" />
+                  <span className="relative"><span className="sm:hidden">Resume</span><span className="hidden sm:inline"><RollText>Download resume</RollText></span></span>
+                  <Download size={16} className="relative" />
+                </a>
+              </Magnetic>
+              <Magnetic strength={0.2} className="block sm:inline-block">
+                <a href="#contact" className="roll-group btn-ghost group w-full bg-surface/60 !px-4 backdrop-blur sm:w-auto sm:!px-6">
+                  <span className="relative"><RollText>Get in touch</RollText></span>
+                  <ArrowUpRight size={16} className="relative transition-transform duration-700 ease-expo group-hover:rotate-45" />
+                </a>
+              </Magnetic>
+            </div>
+          </motion.div>
+
+          <motion.div variants={fade} custom={0} className="md:order-1 md:col-span-4">
             <p className="label mb-3">Currently building</p>
             <div className="relative h-8 overflow-hidden text-xl font-medium tracking-tight text-ink md:text-2xl">
               <AnimatePresence mode="popLayout" initial={false}>
@@ -283,14 +369,15 @@ export default function Hero({ start = true }) {
                   animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
                   exit={{ y: "-100%", opacity: 0, filter: "blur(4px)" }}
                   transition={{ duration: 0.9, ease: EASE }}
-                  className="absolute left-0 top-0 whitespace-nowrap"
+                  className="absolute left-0 top-0 flex items-center gap-2.5 whitespace-nowrap"
                 >
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                   {ROLES[roleIndex]}
                 </motion.span>
               </AnimatePresence>
             </div>
 
-            <dl className="mt-7 grid max-w-sm grid-cols-3 border-t border-line">
+            <dl className="mt-7 grid grid-cols-3 border-t border-line md:max-w-sm">
               {STATS.map((st) => (
                 <div key={st.label} className="border-r border-line pr-3 pt-4 last:border-r-0 [&:not(:first-child)]:pl-4">
                   <dt className="sr-only">{st.label}</dt>
@@ -303,29 +390,7 @@ export default function Hero({ start = true }) {
             </dl>
           </motion.div>
 
-          <motion.div variants={fade} custom={1} className="md:col-span-5">
-            <p className="max-w-md text-base leading-relaxed text-muted">
-              I build intelligent software — machine learning, deep learning, computer vision, RAG chatbots and agentic AI — and ship it
-              through modern web and app development.
-            </p>
-            <div className="mt-7 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center">
-              <Magnetic strength={0.2} className="block sm:inline-block">
-                <a href="/Muhammad_Talha_Resume.pdf" download="Muhammad_Talha_Resume.pdf" className="roll-group btn-primary group w-full !px-4 sm:w-auto sm:!px-6">
-                  <span className="absolute inset-0 origin-bottom scale-y-0 bg-accent transition-transform duration-700 ease-expo group-hover:scale-y-100" />
-                  <span className="relative"><span className="sm:hidden">Resume</span><span className="hidden sm:inline"><RollText>Download resume</RollText></span></span>
-                  <Download size={16} className="relative" />
-                </a>
-              </Magnetic>
-              <Magnetic strength={0.2} className="block sm:inline-block">
-                <a href="#contact" className="roll-group btn-ghost group w-full !px-4 sm:w-auto sm:!px-6">
-                  <span className="relative"><RollText>Get in touch</RollText></span>
-                  <ArrowUpRight size={16} className="relative transition-transform duration-700 ease-expo group-hover:rotate-45" />
-                </a>
-              </Magnetic>
-            </div>
-          </motion.div>
-
-          <motion.div variants={fade} custom={2} className="flex items-end justify-between gap-8 md:col-span-3 md:justify-end">
+          <motion.div variants={fade} custom={2} className="order-3 flex items-end justify-between gap-8 md:col-span-3 md:justify-end">
             <ul className="flex gap-5 md:flex-col md:items-end md:gap-2.5">
               {SOCIAL_LINKS.map((s) => (
                 <li key={s.label}>

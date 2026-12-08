@@ -5,7 +5,7 @@ import Counter from "./ui/Counter";
 import { EASE } from "../lib/utils";
 
 const INTRO =
-  "I am a Computer Science Undergraduate merging the precision of software engineering with the creativity of modern web design and the power of Artificial Intelligence.";
+  "I am an AI Engineer and final-year Computer Science student who takes models from training to production, pairing machine learning with the precision of software engineering.";
 
 function ScrollWord({ children, progress, range }) {
   const opacity = useTransform(progress, range, [0.14, 1]);
@@ -38,6 +38,7 @@ function Portrait() {
   const y = useTransform(scrollYProgress, [0, 1], ["-12%", "12%"]);
   // Observe the unclipped wrapper: a fully clipped element never reports as intersecting.
   const inView = useInView(ref, { once: true, amount: 0.25 });
+  const colorOn = useInView(ref, { amount: 0.75 });
 
   return (
     <div ref={ref}>
@@ -52,12 +53,12 @@ function Portrait() {
           src="/Img4-1400.jpg"
           alt="Portrait of Muhammad Talha, AI Engineer and Software Engineer"
           style={{ y, scale: 1.25 }}
-          className="absolute inset-0 h-full w-full object-cover grayscale transition-[filter] duration-[1.4s] ease-expo group-hover:grayscale-0"
+          className={`absolute inset-0 h-full w-full object-cover grayscale transition-[filter] duration-[1.4s] ease-expo group-hover:grayscale-0 ${colorOn ? "[@media(hover:none)]:grayscale-0" : ""}`}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">
-          <span className="label text-ink">Muhammad Talha</span>
-          <span className="label">CS Undergraduate</span>
+          <span className="label !text-white">Muhammad Talha</span>
+          <span className="label !text-white/70">CS Undergraduate</span>
         </div>
       </motion.div>
     </div>
@@ -79,7 +80,7 @@ const rise = (d = 0) => ({
 
 export default function About() {
   return (
-    <section id="about" className="relative scroll-mt-20 py-20 md:py-28">
+    <section id="about" className="relative scroll-mt-20 py-16 md:py-28">
       <div className="container-x">
         <SectionHeading index="01" label="About" lines={["Engineering precision,", "*designed with intent.*"]} />
 
@@ -111,7 +112,7 @@ export default function About() {
               ))}
             </div>
 
-            <motion.figure {...rise(0)} className="mt-16 border-l border-white/20 pl-6 md:pl-8">
+            <motion.figure {...rise(0)} className="mt-16 border-l border-ink/20 pl-6 md:pl-8">
               <span className="label mb-4 block">(Goal)</span>
               <blockquote className="text-xl font-medium leading-snug tracking-tight text-ink md:text-2xl">
                 My goal is simple: to build clear, intelligent, and user-centric digital experiences that make an impact.

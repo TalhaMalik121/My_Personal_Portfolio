@@ -5,6 +5,10 @@ import { EASE } from "../lib/utils";
 
 const HIGHLIGHTS = [
   <>
+    Final Year Project: <span className="text-ink">Educatio AI</span>, an AI-powered smart classroom that transcribes lectures, quizzes
+    students and evaluates teaching, supervised by Dr. Jamal Hussain Shah.
+  </>,
+  <>
     Awarded the <span className="text-ink">Prime Minister Youth Laptop Scheme 2025</span> merit award for achieving 97% academic merit.
   </>,
   <>
@@ -28,14 +32,14 @@ export default function Education() {
   const state = inView ? "visible" : "hidden";
 
   return (
-    <section id="education" ref={ref} className="relative scroll-mt-20 overflow-hidden py-20 md:py-32">
+    <section id="education" ref={ref} className="relative scroll-mt-20 overflow-hidden py-16 md:py-32">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#c89b52]/40 to-transparent" />
 
       <motion.div initial="hidden" animate={state} className="container-x relative">
-        <motion.p variants={rise} custom={-4} className="flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.3em] text-[#d6b06a]">
+        <motion.p variants={rise} custom={-4} className="flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.3em] text-[#a87b2e]">
           <img src="/logo.svg" alt="" className="h-5 w-5" />
           <span>02</span>
-          <span className="h-px w-14 bg-[#d6b06a]/60" />
+          <span className="h-px w-14 bg-[#a87b2e]/60" />
           <span>Academic foundation</span>
         </motion.p>
 
@@ -52,7 +56,7 @@ export default function Education() {
               <motion.span
                 variants={line}
                 custom={2}
-                className="block bg-gradient-to-r from-[#f0d49a] via-[#d6a85a] to-[#a9803f] bg-clip-text pr-[0.1em] font-serif font-normal italic tracking-[-0.02em] text-transparent"
+                className="block bg-gradient-to-r from-[#c4933f] via-[#a87b2e] to-[#7a5418] bg-clip-text pr-[0.1em] font-serif font-normal italic tracking-[-0.02em] text-transparent"
               >
                 Computer Science
               </motion.span>
@@ -62,7 +66,7 @@ export default function Education() {
           {/* University + highlights */}
           <div className="lg:col-span-5 lg:pb-3">
             <motion.div variants={rise} custom={0} className="flex items-center gap-5">
-              <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white p-1.5 shadow-[0_15px_40px_-15px_rgba(214,176,106,0.6)]">
+              <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-line bg-white p-1.5 shadow-[0_15px_40px_-15px_rgba(168,123,46,0.45)]">
                 <img src="/education/comsats-logo.png" alt="COMSATS University Islamabad logo" className="h-full w-full object-contain" />
               </span>
               <div>
@@ -83,7 +87,7 @@ export default function Education() {
             <ul className="mt-8 space-y-6">
               {HIGHLIGHTS.map((h, i) => (
                 <motion.li key={i} variants={rise} custom={i + 1} className="group flex gap-4">
-                  <Award size={18} strokeWidth={1.5} className="mt-1 shrink-0 text-[#d6b06a] transition-transform duration-500 ease-expo group-hover:-rotate-12 group-hover:scale-110" />
+                  <Award size={18} strokeWidth={1.5} className="mt-1 shrink-0 text-[#a87b2e] transition-transform duration-500 ease-expo group-hover:-rotate-12 group-hover:scale-110" />
                   <p className="text-base leading-relaxed text-muted md:text-[17px]">{h}</p>
                 </motion.li>
               ))}

@@ -4,14 +4,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: "#09090b",
-        surface: "#111113",
-        elevated: "#17171a",
-        line: "rgba(255,255,255,0.08)",
-        ink: "#ededef",
-        muted: "#8b8b93",
-        faint: "#55555c",
-        accent: "#9db4ff",
+        background: "rgb(var(--bg) / <alpha-value>)",
+        surface: "rgb(var(--surface) / <alpha-value>)",
+        elevated: "rgb(var(--elevated) / <alpha-value>)",
+        line: "var(--line)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        muted: "rgb(var(--muted) / <alpha-value>)",
+        faint: "rgb(var(--faint) / <alpha-value>)",
+        accent: "rgb(var(--accent) / <alpha-value>)",
       },
       fontFamily: {
         sans: ['"Geist Variable"', "Inter", "system-ui", "sans-serif"],

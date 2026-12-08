@@ -8,7 +8,7 @@ import { EASE } from "../../lib/utils";
  */
 export default function SectionHeading({ index, label, lines, aside }) {
   return (
-    <div className="mb-12 md:mb-24">
+    <div className="mb-10 md:mb-24">
       <motion.div
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
@@ -21,7 +21,7 @@ export default function SectionHeading({ index, label, lines, aside }) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
-        className="mt-5 flex items-center justify-between"
+        className="mt-4 flex items-center justify-between md:mt-5"
       >
         <span className="label">
           <span className="text-ink">({index})</span>&nbsp;&nbsp;{label}
@@ -29,10 +29,10 @@ export default function SectionHeading({ index, label, lines, aside }) {
         <span className="label hidden sm:inline">Muhammad Talha — Portfolio</span>
       </motion.div>
 
-      <div className="mt-8 grid gap-6 md:mt-14 lg:grid-cols-12 lg:items-end">
+      <div className="mt-7 grid gap-5 md:mt-14 lg:grid-cols-12 lg:items-end">
         <MaskText
           lines={lines}
-          className="text-[clamp(2.5rem,6.4vw,6rem)] font-medium leading-[0.98] tracking-tightest lg:col-span-8"
+          className="text-[clamp(2.6rem,12.5vw,4.5rem)] font-medium leading-[0.95] md:text-[clamp(2.5rem,6.4vw,6rem)] md:leading-[0.98] tracking-tightest lg:col-span-8"
         />
         {aside && (
           <motion.p
@@ -40,7 +40,7 @@ export default function SectionHeading({ index, label, lines, aside }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1, delay: 0.35, ease: EASE }}
-            className="max-w-md text-base leading-relaxed text-muted lg:col-span-4 lg:justify-self-end"
+            className="max-w-md text-[15px] leading-relaxed text-muted md:text-base lg:col-span-4 lg:justify-self-end"
           >
             {aside}
           </motion.p>

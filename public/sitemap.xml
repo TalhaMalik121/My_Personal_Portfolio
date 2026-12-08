@@ -3,17 +3,21 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://muhammadtalha.live/</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://muhammadtalha.live/Img1.jpg</image:loc>
-      <image:title>Muhammad Talha — AI Engineer &amp; Software Engineer</image:title>
+      <image:title>Muhammad Talha — AI Engineer</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://muhammadtalha.live/projects/educatio-ai.jpg</image:loc>
+      <image:title>Educatio AI — AI-powered smart classroom (Final Year Project)</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://muhammadtalha.live/resume.pdf</loc>
-    <lastmod>2026-11-19</lastmod>
+    <loc>https://muhammadtalha.live/Muhammad_Talha_Resume.pdf</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

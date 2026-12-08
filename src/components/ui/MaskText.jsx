@@ -10,7 +10,7 @@ export default function MaskText({
   lines,
   as = "h2",
   className,
-  highlightClass = "text-dim",
+  highlightClass = "text-serif-hl",
   delay = 0,
   stagger = 0.06,
   animate, // pass "visible"/"hidden" to control externally; otherwise reveals in view

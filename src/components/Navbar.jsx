@@ -23,9 +23,18 @@ const SOCIAL_LINKS = [
 ];
 
 /* ---------------- Mobile: top bar + full-screen menu ---------------- */
-function MobileNav({ active, scrolled }) {
+function MobileNav({ active, scrolled, onDark }) {
   const [open, setOpen] = useState(false);
+  const [dock, setDock] = useState(false);
   const lenis = useLenis();
+  const { scrollY } = useScroll();
+
+  // Floating dock: after the hero, until the contact section comes into view
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const contact = document.getElementById("contact");
+    const contactTop = contact ? contact.getBoundingClientRect().top : Infinity;
+    setDock(y > window.innerHeight * 0.85 && contactTop > window.innerHeight * 0.75);
+  });
 
   // Freeze page scroll while the menu is open
   useEffect(() => {
@@ -55,20 +64,21 @@ function MobileNav({ active, scrolled }) {
       {/* Top bar */}
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-[80] border-b transition-[background-color,border-color] duration-500",
+          "fixed inset-x-0 top-0 z-[80] border-b transition-[background-color,border-color,color] duration-500",
+          (onDark || open) && "theme-dark",
           scrolled || open ? "border-line bg-background/85 backdrop-blur-xl" : "border-transparent bg-transparent"
         )}
       >
         <div className="flex h-16 items-center justify-between px-5">
           <a href="#home" onClick={(e) => go(e, "home")} className="flex items-center gap-2.5 text-[15px] font-medium tracking-tight text-ink">
-            <img src="/logo.svg" alt="Muhammad Talha logo" width="32" height="32" className="h-8 w-8" />
+            <img src="/logo.svg" alt="Muhammad Talha logo" width="32" height="32" className="h-8 w-8 rounded-[9px] ring-1 ring-ink/10" />
             Muhammad Talha
           </a>
           <button
             onClick={() => setOpen((o) => !o)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            className="relative flex h-10 items-center gap-2.5 rounded-full border border-white/15 pl-4 pr-3 text-xs font-medium text-ink transition-transform active:scale-95"
+            className="relative flex h-10 items-center gap-2.5 rounded-full border border-ink/15 pl-4 pr-3 text-xs font-medium text-ink transition-transform active:scale-95"
           >
             <span className="relative h-4 overflow-hidden">
               <motion.span animate={{ y: open ? "-50%" : "0%" }} transition={{ duration: 0.5, ease: EASE }} className="block">
@@ -92,6 +102,38 @@ function MobileNav({ active, scrolled }) {
         </div>
       </header>
 
+      {/* Floating dock (phones) */}
+      <AnimatePresence>
+        {dock && !open && (
+          <motion.div
+            key="dock"
+            initial={{ y: 90, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 90, opacity: 0 }}
+            transition={{ duration: 0.7, ease: EASE }}
+            className="theme-dark fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-[75] flex items-center justify-between gap-3 rounded-full border border-line bg-background/85 py-2 pl-2 pr-2 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.55)] backdrop-blur-xl"
+          >
+            <a href="#home" onClick={(e) => go(e, "home")} className="flex items-center gap-2.5 pl-1" aria-label="Back to top">
+              <img src="/logo.svg" alt="" width="36" height="36" className="h-9 w-9 rounded-full ring-1 ring-white/10" />
+              <span className="flex flex-col leading-none">
+                <span className="text-[13px] font-medium text-ink">Muhammad Talha</span>
+                <span className="mt-1 flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+                  <span className="h-1.5 w-1.5 animate-pulse-soft rounded-full bg-emerald-400" />
+                  Available
+                </span>
+              </span>
+            </a>
+            <a
+              href="#contact"
+              onClick={(e) => go(e, "contact")}
+              className="flex items-center gap-1.5 rounded-full bg-ink px-4 py-2.5 text-[13px] font-medium text-background shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] transition-transform active:scale-95"
+            >
+              Let's talk <ArrowUpRight size={14} />
+            </a>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Full-screen menu */}
       <AnimatePresence>
         {open && (
@@ -101,9 +143,9 @@ function MobileNav({ active, scrolled }) {
             animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
             exit={{ clipPath: "inset(0% 0% 100% 0%)", transition: { duration: 0.7, ease: EASE_IN_OUT, delay: 0.1 } }}
             transition={{ duration: 0.8, ease: EASE_IN_OUT }}
-            className="fixed inset-0 z-[70] flex flex-col bg-[#0c0c0e] px-5 pb-8 pt-24"
+            className="theme-dark fixed inset-0 z-[70] flex flex-col bg-background px-5 pb-8 pt-24"
           >
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_70%_60%_at_50%_0%,rgba(157,180,255,0.10),transparent_70%)]" />
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_70%_60%_at_50%_0%,rgba(91,124,255,0.22),transparent_70%)]" />
 
             <nav className="relative flex-1">
               <ul>
@@ -120,7 +162,12 @@ function MobileNav({ active, scrolled }) {
                     >
                       <span className="flex items-center gap-3">
                         <span className={cn("h-1.5 w-1.5 rounded-full transition-colors", active === item.id ? "bg-accent" : "bg-transparent")} />
-                        <span className={cn("text-[2.15rem] font-medium leading-tight tracking-tightest", active === item.id ? "text-ink" : "text-ink/80")}>
+                        <span
+                          className={cn(
+                            "text-[2.15rem] leading-tight",
+                            active === item.id ? "text-serif-hl !pr-0 !text-[2.4rem] !text-ink" : "font-medium tracking-tightest text-ink/75"
+                          )}
+                        >
                           {item.label}
                         </span>
                       </span>
@@ -149,7 +196,7 @@ function MobileNav({ active, scrolled }) {
                 ))}
               </div>
               <p className="label flex items-center gap-2">
-                <span className="h-1.5 w-1.5 animate-pulse-soft rounded-full bg-emerald-400" />
+                <span className="h-1.5 w-1.5 animate-pulse-soft rounded-full bg-emerald-500" />
                 Available for work
               </p>
             </motion.div>
@@ -163,6 +210,7 @@ function MobileNav({ active, scrolled }) {
 export default function Navbar({ show = true }) {
   const [active, setActive] = useState("home");
   const [scrolled, setScrolled] = useState(false);
+  const [onDark, setOnDark] = useState(false);
   const { scrollY, scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
 
@@ -182,11 +230,25 @@ export default function Navbar({ show = true }) {
     return () => observer.disconnect();
   }, []);
 
+  // Flip the bar to the dark palette while a .theme-dark panel sits beneath it
+  useEffect(() => {
+    const under = new Set();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? under.add(e.target) : under.delete(e.target)));
+        setOnDark(under.size > 0);
+      },
+      { rootMargin: "0px 0px -94% 0px" }
+    );
+    document.querySelectorAll("main .theme-dark, footer.theme-dark").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
       <motion.div
         aria-hidden
-        className="fixed inset-x-0 top-0 z-[90] h-px origin-left bg-ink/70"
+        className="fixed inset-x-0 top-0 z-[90] h-px origin-left bg-accent"
         style={{ scaleX: progress }}
       />
 
@@ -199,13 +261,14 @@ export default function Navbar({ show = true }) {
       >
         <div
           className={cn(
-            "transition-[background-color,border-color,backdrop-filter] duration-700 ease-expo border-b",
+            "transition-[background-color,border-color,backdrop-filter,color] duration-700 ease-expo border-b",
+            onDark && "theme-dark",
             scrolled ? "border-line bg-background/70 backdrop-blur-xl" : "border-transparent bg-transparent"
           )}
         >
           <nav className="container-x flex h-[72px] items-center justify-between">
             <a href="#home" className="roll-group group flex items-center gap-3 text-[15px] font-medium tracking-tight text-ink">
-              <img src="/logo.svg" alt="Muhammad Talha logo" width="32" height="32" className="h-8 w-8 transition-transform duration-700 ease-expo group-hover:rotate-[-8deg]" />
+              <img src="/logo.svg" alt="Muhammad Talha logo" width="32" height="32" className="h-8 w-8 rounded-[9px] ring-1 ring-ink/10 transition-transform duration-700 ease-expo group-hover:rotate-[-8deg]" />
               <RollText>Muhammad Talha</RollText>
             </a>
 
@@ -247,7 +310,7 @@ export default function Navbar({ show = true }) {
         </div>
       </motion.header>
 
-      <MobileNav active={active} scrolled={scrolled} />
+      <MobileNav active={active} scrolled={scrolled} onDark={onDark} />
     </>
   );
 }

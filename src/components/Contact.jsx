@@ -45,7 +45,7 @@ function Field({ id, label, index, error, textarea, register, ...props }) {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="mt-2 pl-10 text-xs text-rose-300/90"
+            className="mt-2 pl-10 text-xs text-rose-600"
           >
             {error.message}
           </motion.p>
@@ -91,7 +91,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative scroll-mt-20 py-20 md:py-28">
+    <section id="contact" className="relative scroll-mt-20 py-16 md:py-28">
       <div className="container-x">
         <SectionHeading
           index="06"
@@ -128,7 +128,7 @@ export default function Contact() {
 
             <motion.div {...rise(0.2)} className="mt-12 border-t border-line pt-8">
               <p className="flex items-start gap-2.5 text-ink">
-                <span className="mt-2.5 h-1.5 w-1.5 shrink-0 animate-pulse-soft rounded-full bg-emerald-400" />
+                <span className="mt-2.5 h-1.5 w-1.5 shrink-0 animate-pulse-soft rounded-full bg-emerald-500" />
                 Open to internships, freelance work &amp; collaborations.
               </p>
               <p className="mt-2 text-sm text-muted">I usually reply within a day.</p>
@@ -175,9 +175,9 @@ export default function Contact() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.6, ease: EASE }}
-            className="fixed bottom-24 left-4 right-4 z-[80] flex items-center gap-3 rounded-full border border-white/10 bg-elevated/95 px-5 py-3.5 text-sm text-ink shadow-2xl backdrop-blur-xl md:bottom-8 md:left-auto md:right-8"
+            className="fixed bottom-24 left-4 right-4 z-[80] flex items-center gap-3 rounded-full border border-line bg-surface/95 px-5 py-3.5 text-sm text-ink shadow-2xl backdrop-blur-xl md:bottom-8 md:left-auto md:right-8"
           >
-            {toast.type === "success" ? <CheckCircle2 size={18} className="text-emerald-400" /> : <AlertCircle size={18} className="text-rose-400" />}
+            {toast.type === "success" ? <CheckCircle2 size={18} className="text-emerald-600" /> : <AlertCircle size={18} className="text-rose-600" />}
             {toast.msg}
           </motion.div>
         )}

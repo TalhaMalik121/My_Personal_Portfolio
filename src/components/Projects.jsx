@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useMotionValue, useSpring, useTransform, useVelocity } from "framer-motion";
-import { ArrowUpRight, LayoutGrid, Rows3 } from "lucide-react";
+import { AnimatePresence, motion, useInView } from "framer-motion";
+import { ArrowUpRight, GraduationCap, LayoutGrid, Rows3 } from "lucide-react";
 import SectionHeading from "./ui/SectionHeading";
 import RollText from "./ui/RollText";
 import { cn, EASE } from "../lib/utils";
@@ -10,8 +10,8 @@ const categories = ["All", "Web", "AI/ML", "Programming"];
 const projects = [
   {
     name: "Fitness RAG Chatbot",
-    desc: "Conversational fitness assistant powered by retrieval-augmented generation.",
-    tags: ["RAG", "AI", "Chatbot"],
+    desc: "RAG chatbot for domain-specific fitness Q&A: document chunking, embeddings, a FAISS vector index and LLM-generated answers.",
+    tags: ["RAG", "FAISS", "LLMs", "Streamlit"],
     category: "AI/ML",
     github: "https://github.com/TalhaMalik121/Fitness-RAG-Chatbot.git",
     demo: null,
@@ -28,8 +28,8 @@ const projects = [
   },
   {
     name: "Sign Language Detection Saas App",
-    desc: "Real-time sign language translation using computer vision.",
-    tags: ["Python", "OpenCV", "TensorFlow"],
+    desc: "Real-time A–Z ASL recognition: a TensorFlow/Keras CNN on MediaPipe hand tracking, served by FastAPI with a React/TypeScript frontend.",
+    tags: ["TensorFlow", "MediaPipe", "FastAPI", "React"],
     category: "AI/ML",
     github: "https://github.com/TalhaMalik121/Sign-Language-Detector-Web.git",
     demo: null,
@@ -67,7 +67,7 @@ const projects = [
   },
   {
     name: "Digit Recognizer",
-    desc: "Handwritten digit classification using CNNs.",
+    desc: "Handwritten digit classification with a convolutional neural network (CNN).",
     tags: ["Python", "TensorFlow", "OpenCV"],
     category: "AI/ML",
     github: "https://github.com/TalhaMalik121/Digit_Recognizer",
@@ -100,9 +100,9 @@ const projects = [
 ];
 
 const CATEGORY_COLOR = {
-  "AI/ML": "#c4b5fd",
-  Web: "#7dd3fc",
-  Programming: "#fcd34d",
+  "AI/ML": "#7c3aed",
+  Web: "#0284c7",
+  Programming: "#d97706",
 };
 
 const linksFor = (p) => {
@@ -117,7 +117,7 @@ const mainLink = (p) => p.demo || (typeof p.github === "string" ? p.github : p.g
 function CategoryTag({ category, className = "" }) {
   return (
     <span className={cn("label inline-flex items-center gap-2 !text-ink", className)}>
-      <span className="h-1.5 w-1.5 rounded-full" style={{ background: CATEGORY_COLOR[category], boxShadow: `0 0 10px ${CATEGORY_COLOR[category]}` }} />
+      <span className="h-1.5 w-1.5 rounded-full" style={{ background: CATEGORY_COLOR[category], boxShadow: `0 0 8px ${CATEGORY_COLOR[category]}66` }} />
       {category}
     </span>
   );
@@ -129,7 +129,7 @@ function LinkPill({ href, label }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="roll-group group/pill relative z-20 inline-flex items-center gap-1 overflow-hidden rounded-full border border-white/15 px-3.5 py-1.5 text-xs text-ink transition-colors duration-500 ease-expo hover:border-ink hover:text-background"
+      className="roll-group group/pill relative z-20 inline-flex items-center gap-1 overflow-hidden rounded-full border border-ink/15 px-3.5 py-1.5 text-xs text-ink transition-colors duration-500 ease-expo hover:border-ink hover:text-background"
     >
       <span className="absolute inset-0 origin-bottom scale-y-0 bg-ink transition-transform duration-500 ease-expo group-hover/pill:scale-y-100" />
       <span className="relative"><RollText>{label}</RollText></span>
@@ -138,34 +138,10 @@ function LinkPill({ href, label }) {
   );
 }
 
-/* ---------------- List view: index rows + floating preview ---------------- */
+/* ---------------- List view: index rows ---------------- */
 function ProjectIndex({ items }) {
-  const [active, setActive] = useState(null);
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const x = useSpring(mx, { stiffness: 160, damping: 22, mass: 0.6 });
-  const y = useSpring(my, { stiffness: 160, damping: 22, mass: 0.6 });
-  const vx = useVelocity(x);
-  const rotate = useTransform(vx, [-1800, 0, 1800], [-8, 0, 8], { clamp: true });
-
-  const slide = useSpring(0, { stiffness: 140, damping: 24 });
-  const slideY = useTransform(slide, (v) => `${-v * 100}%`);
-
-  const enter = (i) => {
-    setActive(i);
-    slide.set(i);
-  };
-  const current = active !== null ? items[active] : null;
-
   return (
-    <div
-      className="relative"
-      onMouseMove={(e) => {
-        mx.set(e.clientX);
-        my.set(e.clientY);
-      }}
-      onMouseLeave={() => setActive(null)}
-    >
+    <div className="relative">
       <ul className="group/list border-b border-line">
         {items.map((p, i) => (
           <motion.li
@@ -174,11 +150,10 @@ function ProjectIndex({ items }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 1, ease: EASE, delay: (i % 4) * 0.05 }}
-            onMouseEnter={() => enter(i)}
             className="group/row relative border-t border-line first:border-t-0 transition-opacity duration-500 ease-expo group-hover/list:opacity-30 hover:!opacity-100"
           >
             <a href={mainLink(p)} target="_blank" rel="noopener noreferrer" aria-label={p.name} data-cursor="View" className="absolute inset-0 z-10" />
-            <div className="pointer-events-none absolute inset-0 origin-bottom scale-y-0 bg-gradient-to-r from-white/[0.035] to-transparent transition-transform duration-700 ease-expo group-hover/row:scale-y-100" />
+            <div className="pointer-events-none absolute inset-0 origin-bottom scale-y-0 bg-gradient-to-r from-ink/[0.03] to-transparent transition-transform duration-700 ease-expo group-hover/row:scale-y-100" />
             {/* category-coloured accent line */}
             <span
               className="pointer-events-none absolute left-0 top-0 h-full w-px origin-top scale-y-0 transition-transform duration-700 ease-expo group-hover/row:scale-y-100"
@@ -204,29 +179,6 @@ function ProjectIndex({ items }) {
           </motion.li>
         ))}
       </ul>
-
-      {/* Floating preview */}
-      <motion.div
-        aria-hidden
-        style={{ x, y, rotate, translateX: "-50%", translateY: "-50%" }}
-        animate={{ scale: current ? 1 : 0.4, opacity: current ? 1 : 0 }}
-        transition={{ duration: 0.6, ease: EASE }}
-        className="pointer-events-none fixed left-0 top-0 z-40 w-[400px] overflow-hidden rounded-2xl border border-white/10 bg-elevated shadow-[0_40px_90px_-20px_rgba(0,0,0,0.95)]"
-      >
-        <div className="relative h-[240px] overflow-hidden">
-          <motion.div style={{ y: slideY }} className="h-full w-full">
-            {items.map((p) => (
-              <div key={p.name} className="flex h-full w-full items-center justify-center bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.05),transparent_70%)] p-3">
-                <img src={p.image} alt="" className="max-h-full max-w-full rounded-md object-contain" />
-              </div>
-            ))}
-          </motion.div>
-                  </div>
-        <div className="flex items-center justify-between gap-3 border-t border-line px-4 py-3">
-          <span className="truncate text-sm text-ink">{current?.name}</span>
-          {current && <CategoryTag category={current.category} className="shrink-0 !text-[10px]" />}
-        </div>
-      </motion.div>
     </div>
   );
 }
@@ -250,25 +202,25 @@ function ProjectCard({ p, index }) {
         target="_blank"
         rel="noopener noreferrer"
         data-cursor="View"
-        className="relative block overflow-hidden rounded-2xl border border-line bg-surface p-2"
+        className="card-premium spotlight relative block overflow-hidden rounded-2xl p-2 transition-transform duration-500 ease-expo active:scale-[0.98]"
       >
         <motion.div
           initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
           animate={{ clipPath: inView ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)" }}
           transition={{ duration: 1.4, ease: EASE }}
-          className="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-xl bg-[#0d0d0f] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.05),transparent_70%)] p-4"
+          className="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-xl bg-elevated bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.7),transparent_70%)] p-4"
         >
           <img
             src={p.image}
             alt={p.name}
             loading="lazy"
-            className="max-h-full max-w-full rounded-md object-contain shadow-[0_20px_40px_-15px_rgba(0,0,0,0.8)] transition-transform duration-[1.2s] ease-expo group-hover:scale-[1.04]"
+            className="max-h-full max-w-full rounded-md object-contain shadow-[0_20px_40px_-15px_rgba(12,12,30,0.3)] transition-transform duration-[1.2s] ease-expo group-hover:scale-[1.04]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 transition-opacity duration-700 group-hover:opacity-100" />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/25 via-transparent to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
           <span className="absolute bottom-4 left-4 inline-flex translate-y-3 items-center gap-1.5 rounded-full bg-ink px-3.5 py-1.5 text-xs font-medium text-background opacity-0 transition-all duration-700 ease-expo group-hover:translate-y-0 group-hover:opacity-100">
             View project <ArrowUpRight size={12} />
           </span>
-          <span className="absolute right-4 top-4 rounded-full border border-white/15 bg-black/50 px-2.5 py-1 font-mono text-[10px] text-ink backdrop-blur-md">
+          <span className="absolute right-4 top-4 rounded-full border border-line bg-surface/80 px-2.5 py-1 font-mono text-[10px] text-ink backdrop-blur-md">
             {String(index + 1).padStart(2, "0")}
           </span>
         </motion.div>
@@ -309,6 +261,114 @@ function ProjectGrid({ items }) {
   );
 }
 
+/* ---------------- Final Year Project: featured above the list ---------------- */
+const FYP = {
+  name: "Educatio AI",
+  desc: "An AI-powered smart classroom. It listens to a live lecture, transcribes it in real time, quizzes students when class ends and gives the teacher an honest evaluation of their teaching, with notes and resources for everyone.",
+  tags: ["Live transcription", "LLMs", "Auto quizzes", "Pedagogy scoring", "EdTech"],
+  meta: [
+    { k: "Role", v: "Final Year Project" },
+    { k: "Supervisor", v: "Dr. Jamal Hussain Shah" },
+    { k: "University", v: "COMSATS University Islamabad" },
+    { k: "Timeline", v: "Feb 2026 – Present" },
+  ],
+};
+
+function FypVisual() {
+  return (
+    <div className="group/fyp relative flex h-full items-center justify-center overflow-hidden rounded-2xl bg-[#0f0c1d] p-3 sm:p-8 lg:min-h-[260px] lg:p-10">
+      <div aria-hidden className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[radial-gradient(closest-side,rgba(139,92,246,0.55),transparent)] blur-2xl" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgba(91,124,255,0.35),transparent)] blur-2xl" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_75%)]" />
+
+      {/* browser frame */}
+      <motion.div
+        initial={{ opacity: 0, y: 30, rotateX: 8 }}
+        whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 1.3, ease: EASE, delay: 0.15 }}
+        style={{ transformPerspective: 1200 }}
+        className="relative w-full overflow-hidden rounded-xl border border-white/10 bg-[#16132a] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)] transition-transform duration-[1.2s] ease-expo group-hover/fyp:-translate-y-1.5"
+      >
+        <div className="flex items-center gap-3 border-b border-white/10 px-3 py-2">
+          <span className="flex gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-white/20" />
+            <span className="h-2 w-2 rounded-full bg-white/20" />
+            <span className="h-2 w-2 rounded-full bg-white/20" />
+          </span>
+          <span className="mx-auto max-w-[60%] truncate rounded-full bg-white/[0.06] px-3 py-0.5 font-mono text-[9px] tracking-[0.12em] text-white/45">
+            educatio-ai · landing
+          </span>
+          <span className="w-[34px]" />
+        </div>
+        <img
+          src="/projects/educatio-ai.jpg"
+          alt="Educatio AI landing page: a live classroom with real-time transcript and a pedagogy score"
+          loading="lazy"
+          width="1906"
+          height="862"
+          className="block w-full transition-transform duration-[1.4s] ease-expo group-hover/fyp:scale-[1.03]"
+        />
+      </motion.div>
+    </div>
+  );
+}
+
+function FeaturedFYP() {
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 1.1, ease: EASE }}
+      className="card-premium spotlight relative mb-16 overflow-hidden rounded-3xl p-2 md:mb-24"
+    >
+      <div className="grid gap-2 lg:grid-cols-12">
+        <div className="flex flex-col p-5 sm:p-7 lg:col-span-5 lg:p-10">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="inline-flex items-center gap-2 rounded-full bg-ink px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-background">
+              <GraduationCap size={12} /> Final Year Project
+            </span>
+            <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inset-0 animate-ping rounded-full bg-accent/50" />
+                <span className="relative h-2 w-2 rounded-full bg-accent" />
+              </span>
+              In progress
+            </span>
+          </div>
+
+          <h3 className="mt-8 text-[clamp(2.5rem,5.5vw,4.75rem)] font-medium leading-[0.95] tracking-tightest text-ink">
+            Educatio <span className="font-serif font-normal italic tracking-[-0.02em] text-accent">AI</span>
+          </h3>
+          <p className="mt-5 max-w-lg text-base leading-relaxed text-muted md:text-[17px]">{FYP.desc}</p>
+
+          <div className="mb-10 mt-6 flex flex-wrap gap-2">
+            {FYP.tags.map((t) => (
+              <span key={t} className="rounded-full border border-line px-3 py-1 font-mono text-[11px] text-muted">
+                {t}
+              </span>
+            ))}
+          </div>
+
+          <dl className="mt-auto grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6">
+            {FYP.meta.map((m) => (
+              <div key={m.k}>
+                <dt className="label !text-[10px]">{m.k}</dt>
+                <dd className="mt-1.5 text-sm text-ink">{m.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div className="order-first lg:order-none lg:col-span-7">
+          <FypVisual />
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
 const VIEWS = [
   { id: "list", label: "List", icon: Rows3 },
   { id: "grid", label: "Grid", icon: LayoutGrid },
@@ -320,7 +380,7 @@ export default function Projects() {
   const filtered = useMemo(() => (filter === "All" ? projects : projects.filter((p) => p.category === filter)), [filter]);
 
   return (
-    <section id="projects" className="relative scroll-mt-20 py-20 md:py-28">
+    <section id="projects" className="relative scroll-mt-20 py-16 md:py-28">
       <div className="container-x">
         <SectionHeading
           index="05"
@@ -328,6 +388,8 @@ export default function Projects() {
           lines={["Featured", "*projects.*"]}
           aside="A selection of my recent work, ranging from web applications to machine learning models."
         />
+
+        <FeaturedFYP />
 
         {/* Toolbar */}
         <div className="flex items-end justify-between gap-6 border-b border-line">

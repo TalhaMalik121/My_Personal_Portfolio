@@ -47,7 +47,7 @@ function VelocityRow({ children, baseVelocity = 2 }) {
   );
 }
 
-const PHRASES = ["AI Engineering", "Machine Learning", "Deep Learning", "Computer Vision", "RAG Chatbots", "Agentic AI", "Web Development", "App Development"];
+const PHRASES = ["AI Engineering", "Machine Learning", "Deep Learning", "LLMs & NLP", "Computer Vision", "RAG Chatbots", "Agentic AI", "Full-Stack AI Apps"];
 const TECH = [
   { name: "React", icon: "/icons/react.svg" },
   { name: "Python", icon: "/icons/python.svg" },

@@ -57,9 +57,9 @@ export default function DotGrid({ className, gap = 28, radius = 170 }) {
         d.y += (ty - d.y) * 0.14;
         d.a += (ease - d.a) * 0.14;
 
-        const alpha = 0.09 + d.a * 0.75;
+        const alpha = 0.11 + d.a * 0.6;
         const size = 0.9 + d.a * 1.4;
-        ctx.fillStyle = `rgba(237, 237, 239, ${alpha})`;
+        ctx.fillStyle = `rgba(12, 12, 15, ${alpha})`;
         ctx.beginPath();
         ctx.arc(d.x, d.y, size, 0, Math.PI * 2);
         ctx.fill();

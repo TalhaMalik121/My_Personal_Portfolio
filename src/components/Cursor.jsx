@@ -71,15 +71,15 @@ export default function Cursor() {
       {/* Dot */}
       <motion.div
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[9999] rounded-full"
+        className={`pointer-events-none fixed left-0 top-0 z-[9999] rounded-full ${active ? "" : "mix-blend-difference"}`}
         style={{ x: dx, y: dy, translateX: "-50%", translateY: "-50%" }}
         animate={{
           width: active ? 12 : 8,
           height: active ? 12 : 8,
           opacity: visible ? 1 : 0,
           scale: down ? 0.7 : 1,
-          backgroundColor: active ? "#9db4ff" : "#ededef",
-          boxShadow: active ? "0 0 0 4px rgba(157,180,255,0.18)" : "0 0 0 0px rgba(157,180,255,0)",
+          backgroundColor: active ? "#3355ff" : "#ffffff",
+          boxShadow: active ? "0 0 0 4px rgba(51,85,255,0.16)" : "0 0 0 0px rgba(51,85,255,0)",
         }}
         transition={{ type: "spring", stiffness: 500, damping: 32 }}
       />
@@ -98,7 +98,7 @@ export default function Cursor() {
               animate={{ opacity: 1, scale: 1, x: 18, y: 18 }}
               exit={{ opacity: 0, scale: 0.85 }}
               transition={{ duration: 0.35, ease: [0.19, 1, 0.22, 1] }}
-              className="block whitespace-nowrap rounded-full border border-white/10 bg-[#141416]/90 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.15em] text-ink shadow-[0_10px_30px_-10px_rgba(0,0,0,0.8)] backdrop-blur-md"
+              className="block whitespace-nowrap rounded-full border border-ink/10 bg-ink/90 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.15em] text-background shadow-[0_10px_30px_-10px_rgba(12,12,20,0.35)] backdrop-blur-md"
             >
               {mode.label} ↗
             </motion.span>

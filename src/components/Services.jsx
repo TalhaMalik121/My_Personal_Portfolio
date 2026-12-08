@@ -12,9 +12,10 @@ const services = [
     icon: BrainCircuit,
     features: [
       { name: "Machine Learning", details: "Predictive models, data pipelines" },
-      { name: "Deep Learning", details: "Neural networks · TensorFlow, Keras" },
+      { name: "Deep Learning", details: "Neural networks · PyTorch, TensorFlow" },
+      { name: "NLP & LLMs", details: "Transformers, BERT fine-tuning, prompting" },
       { name: "Computer Vision", details: "Recognition, detection · OpenCV" },
-      { name: "RAG Chatbots", details: "Assistants grounded in your data" },
+      { name: "RAG Chatbots", details: "Embeddings, FAISS retrieval, LLMs" },
       { name: "Agentic AI", details: "Tool-using agents that automate work" },
     ],
   },
@@ -25,7 +26,7 @@ const services = [
     icon: Code2,
     features: [
       { name: "Web Development", details: "React, Next.js, Tailwind CSS" },
-      { name: "Backend & APIs", details: "Node.js, Express, FastAPI, Django" },
+      { name: "Backend & APIs", details: "FastAPI, Django, Node.js · model serving" },
       { name: "App Development", details: "Mobile & desktop applications" },
       { name: "Databases", details: "MySQL, MongoDB, PostgreSQL" },
     ],
@@ -45,13 +46,13 @@ function ServiceCard({ service, index, total, progress }) {
     <div className="md:sticky" style={isDesktop ? { top: `calc(6.5rem + ${index * 22}px)` } : undefined}>
       <motion.article
         style={isDesktop ? { scale } : undefined}
-        className={`relative origin-top overflow-hidden rounded-3xl border border-line bg-surface ${last ? "" : "mb-5 md:mb-[14vh]"}`}
+        className={`card-premium spotlight relative origin-top overflow-hidden rounded-3xl ${last ? "" : "mb-5 md:mb-[14vh]"}`}
       >
         {/* top sheen */}
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_100%_0%,rgba(255,255,255,0.05),transparent_70%)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-ink/10 to-transparent" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_100%_0%,rgba(132,154,255,0.08),transparent_70%)]" />
         {/* darken as it gets covered */}
-        <motion.div aria-hidden style={isDesktop ? { opacity: dim } : { opacity: 0 }} className="pointer-events-none absolute inset-0 z-20 bg-black" />
+        <motion.div aria-hidden style={isDesktop ? { opacity: dim } : { opacity: 0 }} className="pointer-events-none absolute inset-0 z-20 bg-background" />
 
         {/* Counter pinned to the card's top-right, aligned with the icon row */}
         <span className="label absolute right-7 top-[2.6rem] z-10 md:right-12 md:top-[4.1rem]">
@@ -60,7 +61,7 @@ function ServiceCard({ service, index, total, progress }) {
 
         <div className="relative grid gap-10 p-7 md:grid-cols-12 md:gap-8 md:p-12">
           <div className="flex flex-col md:col-span-6">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full border border-ink/15">
               <Icon size={20} strokeWidth={1.5} className="text-ink" />
             </span>
             <h3 className="mt-10 text-[clamp(2rem,4vw,3.5rem)] font-medium leading-[1] tracking-tightest text-ink md:mt-auto md:pt-20">
@@ -93,7 +94,8 @@ export default function Services() {
   const { scrollYProgress } = useScroll({ target: containerRef, offset: ["start start", "end end"] });
 
   return (
-    <section id="services" className="relative scroll-mt-20 py-20 md:py-28">
+    <section id="services" className="theme-dark relative mx-2 scroll-mt-20 overflow-clip rounded-[2rem] bg-background py-16 md:mx-4 md:rounded-[3rem] md:py-28">
+      <div aria-hidden className="pointer-events-none absolute -top-48 left-1/2 h-[34rem] w-[60rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(91,124,255,0.16),transparent)] blur-2xl" />
       <div className="container-x">
         <SectionHeading
           index="04"
