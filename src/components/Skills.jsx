@@ -11,7 +11,7 @@ const skillGroups = [
       { name: "TensorFlow", icon: "/icons/tensorflow.svg" },
       { name: "Keras", icon: "/icons/Keras.svg" },
       { name: "Hugging Face" },
-      { name: "BERT / RoBERTa" },
+      { name: "Transformers" },
       { name: "RAG · FAISS" },
       { name: "scikit-learn", icon: "/icons/scikit-learn.svg" },
       { name: "OpenCV" },
@@ -19,7 +19,6 @@ const skillGroups = [
       { name: "NLTK", icon: "/icons/nltk.svg" },
       { name: "NumPy", icon: "/icons/numpy.svg" },
       { name: "Pandas", icon: "/icons/pandas.svg" },
-      { name: "Matplotlib", icon: "/icons/matplotlib.svg" },
     ],
   },
   {
@@ -31,6 +30,8 @@ const skillGroups = [
       { name: "Streamlit" },
       { name: "Django", icon: "/icons/django.svg" },
       { name: "REST APIs" },
+      { name: "Docker" },
+      { name: "Postman" },
       { name: "Java", icon: "/icons/java.svg" },
       { name: "C++", icon: "/icons/c++.svg" },
       { name: "Git", icon: "/icons/git.svg" },
@@ -44,6 +45,7 @@ const skillGroups = [
     skills: [
       { name: "React", icon: "/icons/react.svg" },
       { name: "TypeScript" },
+      { name: "Node.js" },
       { name: "JavaScript", icon: "/icons/js.svg" },
       { name: "Tailwind", icon: "/icons/tailwind.svg" },
       { name: "HTML5", icon: "/icons/html.svg" },
@@ -86,13 +88,13 @@ export default function Skills() {
               {/* Hover wash */}
               <div className="pointer-events-none absolute inset-0 origin-top scale-y-0 bg-ink/[0.025] transition-transform duration-700 ease-expo group-hover:scale-y-100" />
 
-              <div className="relative grid gap-6 py-10 md:grid-cols-12 md:gap-6 md:py-12">
+              <div className="relative grid gap-6 py-10 md:py-12 xl:grid-cols-12 xl:gap-6">
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.5 }}
                   transition={{ duration: 1.1, ease: EASE }}
-                  className="flex items-start gap-6 md:col-span-4"
+                  className="flex items-start gap-6 xl:col-span-4"
                 >
                   <span className="label pt-2">0{gi + 1}</span>
                   <div>
@@ -108,15 +110,15 @@ export default function Skills() {
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true, amount: 0.4 }}
-                  className="flex flex-wrap content-start gap-2.5 md:col-span-8 md:justify-end"
+                  className="grid grid-cols-2 content-start gap-2 sm:gap-2.5 md:grid-cols-4 xl:col-span-8"
                 >
                   {g.skills.map((s) => (
                     <motion.li
                       key={s.name}
                       variants={chip}
-                      className="spotlight group/chip flex items-center gap-2.5 rounded-full border border-line bg-surface py-2 pl-2 pr-4 transition-[border-color,background-color] duration-500 ease-expo hover:border-ink/25 hover:bg-elevated"
+                      className="spotlight group/chip flex min-w-0 items-center gap-2 rounded-full border border-line bg-surface py-2 pl-1.5 pr-3 sm:gap-2.5 sm:pl-2 sm:pr-4 transition-[border-color,background-color] duration-500 ease-expo hover:border-ink/25 hover:bg-elevated"
                     >
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink/[0.04]">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink/[0.04]">
                         {s.icon ? (
                           <img
                             src={s.icon}
@@ -127,7 +129,7 @@ export default function Skills() {
                           <span className="font-mono text-[10px] font-medium text-muted transition-colors duration-500 group-hover/chip:text-accent [@media(hover:none)]:text-accent">{s.name[0]}</span>
                         )}
                       </span>
-                      <span className="text-sm text-muted transition-colors duration-500 group-hover/chip:text-ink [@media(hover:none)]:text-ink">{s.name}</span>
+                      <span className="truncate whitespace-nowrap text-[13px] text-muted transition-colors sm:text-sm duration-500 group-hover/chip:text-ink [@media(hover:none)]:text-ink">{s.name}</span>
                     </motion.li>
                   ))}
                 </motion.ul>

@@ -46,14 +46,14 @@ function Portrait() {
         initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
         animate={{ clipPath: inView ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)" }}
         transition={{ duration: 1.6, ease: EASE }}
-        className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-surface"
+        className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-surface sm:aspect-[4/3] lg:aspect-[4/5]"
         data-cursor="Talha"
       >
         <motion.img
           src="/Img4-1400.jpg"
           alt="Portrait of Muhammad Talha, AI Engineer and Software Engineer"
           style={{ y, scale: 1.25 }}
-          className={`absolute inset-0 h-full w-full object-cover grayscale transition-[filter] duration-[1.4s] ease-expo group-hover:grayscale-0 ${colorOn ? "[@media(hover:none)]:grayscale-0" : ""}`}
+          className={`absolute inset-0 h-full w-full object-cover object-[50%_30%] grayscale transition-[filter] duration-[1.4s] ease-expo group-hover:grayscale-0 ${colorOn ? "[@media(hover:none)]:grayscale-0" : ""}`}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">

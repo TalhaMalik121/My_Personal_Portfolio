@@ -1,0 +1,77 @@
+<!doctype html><html><head><style>
+@font-face{font-family:G;src:url('file:///C:/Users/talha/OneDrive/Desktop/My_Personal_Portfolio/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2');font-weight:100 900}
+@font-face{font-family:GM;src:url('file:///C:/Users/talha/OneDrive/Desktop/My_Personal_Portfolio/node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2');font-weight:100 900}
+@font-face{font-family:S;font-style:italic;src:url('file:///C:/Users/talha/OneDrive/Desktop/My_Personal_Portfolio/node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2')}
+*{margin:0;box-sizing:border-box}
+html,body{width:1584px;height:396px;overflow:hidden;background:#07070a}
+body{font-family:G;color:#f2f0eb;position:relative}
+canvas{position:absolute;inset:0;width:1584px;height:396px}
+.vignette{position:absolute;inset:0;background:radial-gradient(ellipse 75% 120% at 40% 55%,transparent 45%,rgba(4,4,6,.85) 100%)}
+.fade{position:absolute;inset:0;background:linear-gradient(90deg,transparent 40%,rgba(7,7,10,.55) 62%,rgba(7,7,10,.9) 80%)}
+.grain{position:absolute;inset:0;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.type{position:absolute;right:150px;top:50%;transform:translateY(-50%);text-align:right}
+.eyebrow{font-family:GM;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#8e8c95;display:flex;align-items:center;justify-content:flex-end;gap:14px}
+.eyebrow b{color:#e9e7e2;font-weight:500}
+.eyebrow i{display:block;width:5px;height:5px;border-radius:50%;background:#7b93ff;box-shadow:0 0 10px #7b93ff}
+h1{margin-top:20px;font-weight:500;font-size:64px;line-height:.98;letter-spacing:-.045em}
+h1 .a{display:block;background:linear-gradient(180deg,#ffffff 10%,#b9b7be 100%);-webkit-background-clip:text;color:transparent}
+h1 .b{display:block;font-family:S;font-weight:400;font-size:74px;letter-spacing:-.015em;padding-right:.06em;background:linear-gradient(95deg,#c7d1ff 0%,#7f96ff 45%,#b48cff 100%);-webkit-background-clip:text;color:transparent}
+.rule{margin:22px 0 0 auto;width:72px;height:1px;background:linear-gradient(90deg,transparent,#7b93ff)}
+.sub{margin-top:18px;font-family:GM;font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:#77757e}
+.site{position:absolute;right:150px;bottom:30px;display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.02em;color:#a3a1a9}
+.site img{width:22px;height:22px;border-radius:6px;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="fade"></div><div class="vignette"></div><div class="grain"></div>
+<div class="type">
+  <div class="eyebrow"><i></i><b>Muhammad Talha</b>&nbsp;·&nbsp;AI Engineer</div>
+  <h1><span class="a">Turning models</span><span class="b">into products.</span></h1>
+  <div class="rule"></div>
+  <div class="sub">Deep Learning &nbsp;·&nbsp; LLMs &nbsp;·&nbsp; RAG &nbsp;·&nbsp; Computer Vision</div>
+</div>
+<div class="site"><img src="file:///C:/Users/talha/OneDrive/Desktop/My_Personal_Portfolio/public/logo.svg"/>muhammadtalha.live</div>
+<script>
+const W=1584,H=396,D=window.devicePixelRatio||1,c=document.getElementById('c'),x=c.getContext('2d');
+c.width=W*D;c.height=H*D;x.scale(D,D);
+// deep backdrop light
+let g=x.createRadialGradient(470,250,0,470,250,700);g.addColorStop(0,'rgba(60,80,220,.30)');g.addColorStop(.5,'rgba(70,40,160,.10)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+x.globalCompositeOperation='lighter';
+const N=240;
+function ribbon(phase,amp,yBase,hueA,hueB,alpha){
+ for(let i=0;i<N;i++){
+  const t=i/(N-1);
+  x.beginPath();
+  for(let px=-40;px<=W*0.78;px+=3){
+   const u=px/W;
+   const env=Math.sin(Math.min(1,u/0.72)*Math.PI); // swell in the middle
+   const y=yBase
+     + Math.sin(u*5.2+phase+t*1.9)*amp*env
+     + Math.sin(u*11.0-phase*0.7+t*3.1)*amp*0.28*env
+     + (t-0.5)*230*env*(0.55+0.45*Math.sin(u*3.1+t))
+     - u*70;
+   px===-40?x.moveTo(px,y):x.lineTo(px,y);
+  }
+  const lg=x.createLinearGradient(0,0,W*0.78,0);
+  const a=alpha*(0.35+0.65*Math.sin(t*Math.PI));
+  lg.addColorStop(0,'hsla('+hueA+',95%,65%,0)');
+  lg.addColorStop(.25,'hsla('+hueA+',95%,66%,'+a+')');
+  lg.addColorStop(.6,'hsla('+hueB+',90%,70%,'+a*1.1+')');
+  lg.addColorStop(1,'hsla('+hueB+',90%,70%,0)');
+  x.strokeStyle=lg;x.lineWidth=0.8;x.stroke();
+ }
+}
+ribbon(0.4,78,245,226,262,0.085);
+ribbon(2.3,60,258,212,288,0.05);
+// luminous crest
+x.shadowColor='rgba(140,160,255,.9)';x.shadowBlur=18;
+x.beginPath();for(let px=60;px<=W*0.72;px+=3){const u=px/W,env=Math.sin(Math.min(1,u/0.72)*Math.PI);const y=250+Math.sin(u*5.2+0.4+0.95)*70*env+Math.sin(u*11-0.28+1.55)*19.6*env-u*70;px===60?x.moveTo(px,y):x.lineTo(px,y);}
+const cg=x.createLinearGradient(60,0,W*0.72,0);cg.addColorStop(0,'rgba(160,180,255,0)');cg.addColorStop(.4,'rgba(190,205,255,.55)');cg.addColorStop(1,'rgba(200,170,255,0)');
+x.strokeStyle=cg;x.lineWidth=1.2;x.stroke();x.shadowBlur=0;
+// stardust nodes
+let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+for(let i=0;i<260;i++){const px=r()*W*0.8,py=r()*H,d=Math.hypot((px-480)/700,(py-250)/260);const a=Math.max(0,0.9-d)*(0.25+r()*0.75);x.fillStyle='rgba(190,200,255,'+a*0.7+')';x.beginPath();x.arc(px,py,r()*0.9+0.2,0,7);x.fill();}
+for(let i=0;i<14;i++){const px=200+r()*800,py=120+r()*220;x.fillStyle='rgba(210,220,255,.9)';x.shadowColor='#8aa0ff';x.shadowBlur=10;x.beginPath();x.arc(px,py,1.1,0,7);x.fill();}
+x.shadowBlur=0;
+document.title='ready';
+</script>
+</body></html>

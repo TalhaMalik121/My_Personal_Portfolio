@@ -1,0 +1,83 @@
+<!doctype html><html><head><style>
+@font-face{font-family:G;src:url('file:///C:/Users/talha/OneDrive/Desktop/My_Personal_Portfolio/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2');font-weight:100 900}
+@font-face{font-family:GM;src:url('file:///C:/Users/talha/OneDrive/Desktop/My_Personal_Portfolio/node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2');font-weight:100 900}
+@font-face{font-family:S;font-style:italic;src:url('file:///C:/Users/talha/OneDrive/Desktop/My_Personal_Portfolio/node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2')}
+*{margin:0;box-sizing:border-box}
+html,body{width:1584px;height:396px;overflow:hidden;background:#f8f7f4}
+body{font-family:G;color:#111014;position:relative}
+canvas{position:absolute;inset:0;width:1584px;height:396px}
+.dots{position:absolute;background-image:radial-gradient(rgba(51,70,220,.32) 1.6px,transparent 1.7px);background-size:16px 16px}
+.d1{left:0;top:0;width:360px;height:180px;-webkit-mask-image:radial-gradient(ellipse 100% 100% at 0 0,#000 10%,transparent 70%)}
+.d2{right:0;bottom:0;width:420px;height:220px;-webkit-mask-image:radial-gradient(ellipse 100% 100% at 100% 100%,#000 10%,transparent 70%)}
+.grain{position:absolute;inset:0;opacity:.06;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+svg.fx{position:absolute;inset:0}
+.ai{position:absolute;right:70px;top:104px;font-size:230px;font-weight:700;letter-spacing:-.06em;line-height:1;background:linear-gradient(180deg,rgba(51,85,255,.17),rgba(51,85,255,.05));-webkit-background-clip:text;color:transparent}
+/* brand */
+.brand{position:absolute;left:64px;top:46px;display:flex;align-items:center;gap:14px}
+.brand img{width:46px;height:46px;border-radius:12px;box-shadow:0 10px 22px -10px rgba(17,16,20,.55)}
+.brand .sep{width:1.5px;height:34px;background:rgba(17,16,20,.22)}
+.brand .n{font-size:19px;font-weight:600;letter-spacing:-.02em}
+.brand .r{margin-top:3px;font-family:GM;font-size:11.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#55535b}
+/* chips */
+.chips{position:absolute;right:64px;top:46px;display:flex;gap:8px}
+.chip{display:flex;align-items:center;gap:8px;padding:7px 13px 7px 9px;border-radius:99px;background:#ffffff;border:1.5px solid rgba(24,20,14,.12);box-shadow:inset 0 1px 0 #fff,0 6px 16px -10px rgba(24,20,14,.25);font-size:14.5px;font-weight:600;color:#18171c}
+.chip img{width:19px;height:19px;object-fit:contain}
+/* hero type */
+.name{position:absolute;left:470px;top:118px;font-size:94px;font-weight:700;line-height:.9;letter-spacing:-.055em}
+.name .a{display:block;color:#0c0c10}
+.name .b{display:block;background:linear-gradient(95deg,#1d3cff 0%,#3654ff 50%,#7c3aed 100%);-webkit-background-clip:text;color:transparent;padding-bottom:6px}
+.tag{position:absolute;left:968px;top:196px;padding-left:24px;border-left:2px solid rgba(17,16,20,.2)}
+.tag .k{font-size:27px;font-weight:600;letter-spacing:-.03em;line-height:1.08;color:#0c0c10}
+.tag .k em{font-family:S;font-weight:400;font-size:33px;letter-spacing:-.01em;background:linear-gradient(95deg,#1d3cff,#7c3aed);-webkit-background-clip:text;color:transparent;padding-right:.06em}
+/* bottom line */
+.rule{position:absolute;left:470px;top:326px;width:760px;height:1.5px;background:linear-gradient(90deg,rgba(17,16,20,.28),rgba(17,16,20,.28) 40%,transparent 41%,transparent 45%,rgba(17,16,20,.28) 46%,transparent)}
+.spark{position:absolute;left:793px;top:316px;width:20px;height:20px}
+.skills{position:absolute;left:470px;top:342px;font-family:GM;font-size:14px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#26252b;display:flex;gap:16px;align-items:center}
+.skills i{width:5px;height:5px;border-radius:50%;background:#3355ff;display:block}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="dots d1"></div><div class="dots d2"></div>
+<div class="ai">AI</div>
+<svg class="fx" viewBox="0 0 1584 396">
+  <defs><linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#3355ff" stop-opacity=".9"/><stop offset=".6" stop-color="#6b7dff" stop-opacity=".5"/><stop offset="1" stop-color="#8b5cf6" stop-opacity=".1"/></linearGradient></defs>
+  <!-- orbit around AI -->
+  <ellipse cx="1418" cy="232" rx="150" ry="40" transform="rotate(-14 1418 232)" fill="none" stroke="url(#og)" stroke-width="2.4"/>
+  <circle cx="1273" cy="268" r="4" fill="#3355ff"/><circle cx="1561" cy="190" r="3" fill="#8b5cf6"/>
+  <!-- circuit traces -->
+  <g fill="none" stroke="#3355ff" stroke-opacity=".6" stroke-width="1.6">
+    <path d="M520 0 L560 0 M600 0 L560 34 L700 34 L740 0"/>
+    <path d="M1290 396 L1322 368 L1440 368 L1466 346 L1540 346"/>
+  </g>
+  <g fill="#3355ff"><circle cx="560" cy="34" r="3.2"/><circle cx="700" cy="34" r="3.2"/><circle cx="1322" cy="368" r="3.2"/><circle cx="1466" cy="346" r="3.2"/><circle cx="1540" cy="346" r="3.2" fill-opacity=".5"/></g>
+</svg>
+<div class="brand"><img src="file:///C:/Users/talha/OneDrive/Desktop/My_Personal_Portfolio/public/logo.svg"/><span class="sep"></span><div><div class="n">muhammadtalha.live</div><div class="r">Portfolio</div></div></div>
+<div class="chips">
+  <span class="chip"><img src="file:///C:/Users/talha/OneDrive/Desktop/My_Personal_Portfolio/public/icons/python.svg"/>Python</span>
+  <span class="chip"><img src="file:///C:/Users/talha/OneDrive/Desktop/My_Personal_Portfolio/public/icons/tensorflow.svg"/>TensorFlow</span>
+  <span class="chip"><img src="file:///C:/Users/talha/OneDrive/Desktop/My_Personal_Portfolio/public/icons/Keras.svg"/>Keras</span>
+  <span class="chip"><img src="file:///C:/Users/talha/OneDrive/Desktop/My_Personal_Portfolio/public/icons/scikit-learn.svg"/>scikit-learn</span>
+  <span class="chip"><img src="file:///C:/Users/talha/OneDrive/Desktop/My_Personal_Portfolio/public/icons/react.svg"/>React</span>
+</div>
+<div class="name"><span class="a">Muhammad</span><span class="b">Talha.</span></div>
+<div class="tag"><div class="k">AI Engineer turning<br/>models <em>into products.</em></div></div>
+<div class="rule"></div>
+<svg class="spark" viewBox="0 0 20 20"><path d="M10 0 C10.8 6 14 9.2 20 10 C14 10.8 10.8 14 10 20 C9.2 14 6 10.8 0 10 C6 9.2 9.2 6 10 0Z" fill="#3355ff"/></svg>
+<div class="skills">Deep Learning<i></i>LLMs &amp; NLP<i></i>RAG<i></i>Computer Vision<i></i>Full-Stack AI</div>
+<script>
+const W=1584,H=396,D=window.devicePixelRatio||1,c=document.getElementById('c'),x=c.getContext('2d');
+c.width=W*D;c.height=H*D;x.scale(D,D);
+let g=x.createRadialGradient(1500,0,0,1500,0,520);g.addColorStop(0,'rgba(51,85,255,.22)');g.addColorStop(1,'rgba(51,85,255,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+g=x.createRadialGradient(120,396,0,120,396,520);g.addColorStop(0,'rgba(51,85,255,.20)');g.addColorStop(.6,'rgba(139,92,246,.06)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+x.globalCompositeOperation='multiply';
+// silk ribbon sweeping from the bottom-left corner (behind the profile photo) up to the right
+const N=190;
+function ribbon(ph,amp,alpha,hA,hB){for(let i=0;i<N;i++){const t=i/(N-1);x.beginPath();
+ for(let px=-60;px<=760;px+=3){const u=px/760,env=Math.sin(Math.min(1,u)*Math.PI*0.95+0.08);
+  const y=372-u*250+Math.sin(u*4.2+ph+t*1.7)*amp*env+Math.sin(u*9-ph*.6+t*2.9)*amp*.25*env+(t-.5)*150*env;
+  px===-60?x.moveTo(px,y):x.lineTo(px,y);}
+ const lg=x.createLinearGradient(-60,0,760,0),a=alpha*(.35+.65*Math.sin(t*Math.PI));
+ lg.addColorStop(0,'hsla('+hA+',90%,52%,'+a+')');lg.addColorStop(.55,'hsla('+hB+',80%,58%,'+a*1.1+')');lg.addColorStop(1,'hsla('+hB+',80%,58%,0)');
+ x.strokeStyle=lg;x.lineWidth=1.2;x.stroke();}}
+ribbon(.6,46,.16,228,262);ribbon(2.2,36,.09,214,286);
+</script>
+</body></html>

@@ -32,7 +32,7 @@ export default function Education() {
   const state = inView ? "visible" : "hidden";
 
   return (
-    <section id="education" ref={ref} className="relative scroll-mt-20 overflow-hidden py-16 md:py-32">
+    <section id="education" ref={ref} className="relative scroll-mt-20 overflow-hidden py-16 md:py-24 lg:py-32">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#c89b52]/40 to-transparent" />
 
       <motion.div initial="hidden" animate={state} className="container-x relative">

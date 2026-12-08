@@ -60,7 +60,7 @@ function MobileNav({ active, scrolled, onDark }) {
   };
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       {/* Top bar */}
       <header
         className={cn(
@@ -257,7 +257,7 @@ export default function Navbar({ show = true }) {
         initial={{ y: -40, opacity: 0 }}
         animate={show ? { y: 0, opacity: 1 } : { y: -40, opacity: 0 }}
         transition={{ duration: 0.9, ease: EASE }}
-        className="fixed inset-x-0 top-0 z-50 hidden md:block"
+        className="fixed inset-x-0 top-0 z-50 hidden lg:block"
       >
         <div
           className={cn(

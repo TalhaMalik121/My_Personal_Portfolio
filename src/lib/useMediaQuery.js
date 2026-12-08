@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-/** Reactive CSS media query, e.g. useMediaQuery("(min-width: 768px)"). */
+/** Reactive CSS media query, e.g. useMediaQuery("(min-width: 1024px)"). */
 export default function useMediaQuery(query) {
   const get = () => typeof window !== "undefined" && window.matchMedia(query).matches;
   const [matches, setMatches] = useState(get);
@@ -16,4 +16,4 @@ export default function useMediaQuery(query) {
   return matches;
 }
 
-export const useIsDesktop = () => useMediaQuery("(min-width: 768px)");
+export const useIsDesktop = () => useMediaQuery("(min-width: 1024px)");

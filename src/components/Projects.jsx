@@ -268,15 +268,15 @@ const FYP = {
   tags: ["Live transcription", "LLMs", "Auto quizzes", "Pedagogy scoring", "EdTech"],
   meta: [
     { k: "Role", v: "Final Year Project" },
-    { k: "Supervisor", v: "Dr. Jamal Hussain Shah" },
-    { k: "University", v: "COMSATS University Islamabad" },
     { k: "Timeline", v: "Feb 2026 – Present" },
+    { k: "Supervisor", v: "Dr. Jamal Hussain Shah", wide: true },
+    { k: "University", v: "COMSATS University Islamabad", wide: true },
   ],
 };
 
 function FypVisual() {
   return (
-    <div className="group/fyp relative flex h-full items-center justify-center overflow-hidden rounded-2xl bg-[#0f0c1d] p-3 sm:p-8 lg:min-h-[260px] lg:p-10">
+    <div className="group/fyp relative flex h-full items-center justify-center overflow-hidden rounded-2xl bg-[#0f0c1d] p-3 sm:p-8 xl:min-h-[260px] xl:p-10">
       <div aria-hidden className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[radial-gradient(closest-side,rgba(139,92,246,0.55),transparent)] blur-2xl" />
       <div aria-hidden className="pointer-events-none absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgba(91,124,255,0.35),transparent)] blur-2xl" />
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_75%)]" />
@@ -323,8 +323,8 @@ function FeaturedFYP() {
       transition={{ duration: 1.1, ease: EASE }}
       className="card-premium spotlight relative mb-16 overflow-hidden rounded-3xl p-2 md:mb-24"
     >
-      <div className="grid gap-2 lg:grid-cols-12">
-        <div className="flex flex-col p-5 sm:p-7 lg:col-span-5 lg:p-10">
+      <div className="grid gap-2 xl:grid-cols-12">
+        <div className="flex flex-col p-5 sm:p-8 xl:col-span-5 xl:p-10">
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2 rounded-full bg-ink px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-background">
               <GraduationCap size={12} /> Final Year Project
@@ -339,7 +339,7 @@ function FeaturedFYP() {
           </div>
 
           <h3 className="mt-8 text-[clamp(2.5rem,5.5vw,4.75rem)] font-medium leading-[0.95] tracking-tightest text-ink">
-            Educatio <span className="font-serif font-normal italic tracking-[-0.02em] text-accent">AI</span>
+            Educatio <span className="text-accent">AI</span>
           </h3>
           <p className="mt-5 max-w-lg text-base leading-relaxed text-muted md:text-[17px]">{FYP.desc}</p>
 
@@ -351,17 +351,17 @@ function FeaturedFYP() {
             ))}
           </div>
 
-          <dl className="mt-auto grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6">
+          <dl className="mt-auto grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6 md:grid-cols-4 xl:grid-cols-2">
             {FYP.meta.map((m) => (
-              <div key={m.k}>
+              <div key={m.k} className={m.wide ? "col-span-2" : undefined}>
                 <dt className="label !text-[10px]">{m.k}</dt>
-                <dd className="mt-1.5 text-sm text-ink">{m.v}</dd>
+                <dd className="mt-1.5 whitespace-nowrap text-sm text-ink">{m.v}</dd>
               </div>
             ))}
           </dl>
         </div>
 
-        <div className="order-first lg:order-none lg:col-span-7">
+        <div className="order-first xl:order-none xl:col-span-7">
           <FypVisual />
         </div>
       </div>
