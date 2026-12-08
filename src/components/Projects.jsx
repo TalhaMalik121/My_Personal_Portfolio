@@ -247,13 +247,13 @@ function ProjectGrid({ items }) {
     <>
       <div className="grid gap-x-6 gap-y-14 md:grid-cols-2">
         {items.map((p, i) => (
-          <div key={p.name} className={cn(!showAll && i >= 4 && "hidden md:block")}>
+          <div key={p.name} className={cn(!showAll && i >= 4 && "hidden lg:block")}>
             <ProjectCard p={p} index={i} />
           </div>
         ))}
       </div>
       {!showAll && items.length > 4 && (
-        <button onClick={() => setShowAll(true)} className="btn-ghost mt-14 w-full md:hidden">
+        <button onClick={() => setShowAll(true)} className="btn-ghost mt-14 w-full md:mx-auto md:flex md:w-auto md:!px-10 lg:hidden">
           View all {items.length} projects
         </button>
       )}
@@ -416,7 +416,7 @@ export default function Projects() {
             })}
           </div>
 
-          <div className="mb-3 hidden shrink-0 items-center gap-1 rounded-full border border-line p-1 md:flex">
+          <div className="mb-3 hidden shrink-0 items-center gap-1 rounded-full border border-line p-1 lg:flex">
             {VIEWS.map((v) => (
               <button
                 key={v.id}
@@ -444,14 +444,14 @@ export default function Projects() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.5, ease: EASE }}
-            className={view === "grid" ? "pt-12" : "pt-12 md:pt-0"}
+            className={view === "grid" ? "pt-12" : "pt-12 lg:pt-0"}
           >
             {view === "list" ? (
               <>
-                <div className="hidden md:block">
+                <div className="hidden lg:block">
                   <ProjectIndex items={filtered} />
                 </div>
-                <div className="md:hidden">
+                <div className="lg:hidden">
                   <ProjectGrid items={filtered} />
                 </div>
               </>

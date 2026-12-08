@@ -102,6 +102,7 @@ export default function Contact() {
 
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
+            <div className="sm:grid sm:grid-cols-2 sm:gap-8 lg:block">
             <motion.div {...rise(0)}>
               <span className="label">(Email)</span>
               <a
@@ -118,13 +119,14 @@ export default function Contact() {
               </a>
             </motion.div>
 
-            <motion.div {...rise(0.1)} className="mt-12">
+            <motion.div {...rise(0.1)} className="mt-12 sm:mt-0 lg:mt-12">
               <span className="label">(WhatsApp)</span>
               <a href="https://wa.me/923197895802" className="roll-group group mt-4 flex items-center gap-3 text-[clamp(1.25rem,2.4vw,2rem)] font-medium tracking-tight text-ink">
                 <RollText>+92 319 789 5802</RollText>
                 <ArrowUpRight size={22} className="shrink-0 transition-transform duration-700 ease-expo group-hover:rotate-45" />
               </a>
             </motion.div>
+            </div>
 
             <motion.div {...rise(0.2)} className="mt-12 border-t border-line pt-8">
               <p className="flex items-start gap-2.5 text-ink">
