@@ -10,7 +10,9 @@ const wrap = (min, max, v) => {
  * A row that drifts slowly on its own and is pushed along by scrolling:
  * scroll down and it slides forward, scroll up and it slides back.
  * Works the same for a mouse wheel, trackpad or a finger on a phone.
- * Eases to a near-stop under a mouse cursor; stays still for reduced-motion users.
+ * Eases to a near-stop under a mouse cursor. On touch screens it runs as an
+ * auto-playing carousel (a tap pauses / resumes it); with reduce-motion on it
+ * still runs, just slower, on phones, and stays still on desktop.
  */
 function VelocityRow({ children, baseVelocity = 1 }) {
   const trackRef = useRef(null);
@@ -21,12 +23,22 @@ function VelocityRow({ children, baseVelocity = 1 }) {
   const direction = useRef(1); // flips with the last scroll direction
   const hovered = useRef(false);
   const speed = useRef(1);
-  const [still, setStill] = useState(false);
+  const paused = useRef(false);
+  const [mode, setMode] = useState({ touch: false, reduced: false });
 
-  useEffect(() => setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches), []);
+  useEffect(() => {
+    setMode({
+      touch: !window.matchMedia("(hover: hover) and (pointer: fine)").matches,
+      reduced: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    });
+  }, []);
+
+  // Auto-play speed: brisker on phones so it clearly reads as a carousel
+  const still = mode.reduced && !mode.touch;
+  const autoSpeed = mode.touch ? (mode.reduced ? 1 : 2.2) : 1;
 
   useAnimationFrame((_, delta) => {
-    if (still) return;
+    if (still || paused.current) return;
     const y = scrollY.get();
     const dy = lastY.current === null ? 0 : y - lastY.current;
     lastY.current = y;
@@ -35,7 +47,7 @@ function VelocityRow({ children, baseVelocity = 1 }) {
 
     speed.current += ((hovered.current ? 0.15 : 1) - speed.current) * 0.06; // silky slow-down under the mouse
     // 1) gentle constant drift
-    let move = direction.current * baseVelocity * speed.current * (delta / 1000);
+    let move = direction.current * baseVelocity * autoSpeed * speed.current * (delta / 1000);
     // 2) scroll-linked push: ~0.6px of marquee travel per px scrolled
     const width = trackRef.current?.offsetWidth || 1;
     move += Math.sign(baseVelocity) * ((dy * 0.6) / width) * 100;
@@ -47,6 +59,7 @@ function VelocityRow({ children, baseVelocity = 1 }) {
       className="flex overflow-hidden whitespace-nowrap"
       onPointerEnter={(e) => e.pointerType === "mouse" && (hovered.current = true)}
       onPointerLeave={() => (hovered.current = false)}
+      onClick={() => mode.touch && (paused.current = !paused.current)}
     >
       <motion.div ref={trackRef} style={{ x }} className="flex flex-nowrap will-change-transform">
         {[0, 1, 2, 3].map((k) => (

@@ -142,7 +142,7 @@ function LinkPill({ href, label }) {
 /* ---------------- Grid view: image cards ---------------- */
 function ProjectCard({ p, index }) {
   return (
-    <motion.article {...reveal} transition={{ ...reveal.transition, delay: (index % 2) * 0.08 }}>
+    <motion.article {...reveal} transition={{ ...reveal.transition, delay: (index % 2) * 0.08 }} className="min-w-0">
       <ExternalLink
         href={mainLink(p)}
         aria-label={`${p.name}: ${mainLabel(p)}`}
@@ -160,12 +160,12 @@ function ProjectCard({ p, index }) {
         </ClipReveal>
       </ExternalLink>
 
-      <div className="mt-5 flex items-center justify-between gap-4">
-        <CategoryTag category={p.category} />
-        <p className="truncate font-mono text-[12px] text-muted">{p.tags.join(" · ")}</p>
+      <div className="mt-5 flex min-w-0 items-center justify-between gap-4">
+        <CategoryTag category={p.category} className="shrink-0" />
+        <p className="min-w-0 truncate font-mono text-[12px] text-muted">{p.tags.join(" · ")}</p>
       </div>
       <h3 className="mt-3 text-2xl font-medium tracking-tight text-ink md:text-[1.75rem]">{p.name}</h3>
-      <p className="mt-2 text-[15px] leading-relaxed text-muted">{p.desc}</p>
+      <p className="mt-2 hyphens-auto text-justify text-[15px] leading-relaxed text-muted">{p.desc}</p>
       <div className="mt-4 flex flex-wrap gap-2">
         {linksFor(p).map((l) => (
           <LinkPill key={l.label} {...l} />
@@ -182,7 +182,7 @@ function ProjectGrid({ items }) {
     <>
       <div className="grid gap-x-6 gap-y-14 md:grid-cols-2">
         {items.map((p, i) => (
-          <div key={p.name} className={cn(!showAll && i >= 4 && "hidden lg:block")}>
+          <div key={p.name} className={cn("min-w-0", !showAll && i >= 4 && "hidden lg:block")}>
             <ProjectCard p={p} index={i} />
           </div>
         ))}
@@ -255,42 +255,48 @@ function FypVisual() {
 function FeaturedFYP() {
   return (
     <motion.article {...reveal} className="card-premium relative mb-16 overflow-hidden rounded-3xl p-2 md:mb-24">
-      <div className="grid gap-2 xl:grid-cols-12">
-        <div className="flex flex-col p-5 sm:p-8 xl:col-span-5 xl:p-10">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full bg-ink px-3 py-1.5 font-mono text-[12px] uppercase tracking-[0.16em] text-background">
+      <div className="grid grid-cols-1 gap-2 xl:grid-cols-12">
+        <div className="flex min-w-0 flex-col px-4 pb-5 pt-6 sm:p-8 xl:col-span-5 xl:p-10">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 sm:justify-start sm:gap-4">
+            <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-ink px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-background sm:text-[12px] sm:tracking-[0.16em]">
               <GraduationCap size={12} aria-hidden /> Final Year Project
             </span>
-            <span className="inline-flex items-center gap-2 font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-accent">
-              <span aria-hidden className="h-2 w-2 rounded-full bg-accent" />
+            <span className="inline-flex shrink-0 items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-accent sm:text-[12px] sm:tracking-[0.14em]">
+              <span aria-hidden className="h-2 w-2 animate-pulse-soft rounded-full bg-accent" />
               In progress
             </span>
           </div>
 
-          <h3 className="mt-8 text-[clamp(2.5rem,5.5vw,4.75rem)] font-medium leading-[0.95] tracking-tightest text-ink">
+          <h3 className="mt-6 text-[clamp(2.5rem,5.5vw,4.75rem)] font-medium leading-[0.95] tracking-tightest text-ink sm:mt-8">
             Educatio <span className="text-accent">AI</span>
           </h3>
-          <p className="mt-5 max-w-lg text-base leading-relaxed text-muted md:text-[17px]">{FYP.desc}</p>
+          <p className="mt-4 max-w-lg hyphens-auto text-justify text-[15px] leading-relaxed text-muted sm:mt-5 md:text-[17px]">{FYP.desc}</p>
 
-          <ul className="mb-10 mt-6 flex flex-wrap gap-2">
+          <ul className="mb-8 mt-5 flex flex-wrap gap-1.5 sm:mb-10 sm:mt-6 sm:gap-2" aria-label="Topics">
             {FYP.tags.map((t) => (
-              <li key={t} className="rounded-full border border-line px-3 py-1 font-mono text-[12px] text-muted">
+              <li key={t} className="rounded-full border border-line bg-surface/60 px-2.5 py-1 font-mono text-[11px] text-muted sm:px-3 sm:text-[12px]">
                 {t}
               </li>
             ))}
           </ul>
 
-          <dl className="mt-auto grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6 md:grid-cols-4 xl:grid-cols-2">
+          <dl className="mt-auto divide-y divide-line border-t border-line sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-5 sm:divide-y-0 sm:pt-6 md:grid-cols-4 xl:grid-cols-2">
             {FYP.meta.map((m) => (
-              <div key={m.k} className={m.wide ? "col-span-2" : undefined}>
-                <dt className="label">{m.k}</dt>
-                <dd className="mt-1.5 whitespace-nowrap text-sm text-ink">{m.v}</dd>
+              <div
+                key={m.k}
+                className={cn(
+                  "flex items-baseline justify-between gap-4 py-3 sm:block sm:py-0",
+                  m.wide && "sm:col-span-2"
+                )}
+              >
+                <dt className="label shrink-0">{m.k}</dt>
+                <dd className="min-w-0 text-right text-sm text-ink sm:mt-1.5 sm:text-left">{m.v}</dd>
               </div>
             ))}
           </dl>
         </div>
 
-        <div className="order-first xl:order-none xl:col-span-7">
+        <div className="order-first min-w-0 xl:order-none xl:col-span-7">
           <FypVisual />
         </div>
       </div>

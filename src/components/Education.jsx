@@ -35,15 +35,17 @@ export default function Education() {
             </span>
           </h2>
 
-          <div className="lg:col-span-5 lg:pb-3">
-            <div className="flex items-center gap-5">
-              <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-line bg-white p-1.5 shadow-[0_15px_40px_-15px_rgb(var(--accent)/0.45)]">
+          <div className="min-w-0 lg:col-span-5 lg:pb-3">
+            <div className="flex items-center gap-4 sm:gap-5">
+              <span className="flex h-14 w-14 shrink-0 sm:h-16 sm:w-16 items-center justify-center rounded-2xl border border-line bg-white p-1.5 shadow-[0_15px_40px_-15px_rgb(var(--accent)/0.45)]">
                 <img src="/education/comsats-logo.png" alt="COMSATS University Islamabad logo" className="h-full w-full object-contain" />
               </span>
-              <div>
+              <div className="min-w-0">
                 <h3 className="text-lg font-normal tracking-tight text-ink md:text-xl">COMSATS University Islamabad, Wah Campus</h3>
-                <p className="mt-1.5 whitespace-nowrap font-mono text-[12px] tracking-[0.08em] text-muted md:text-[13px] md:tracking-[0.12em]">
-                  Feb 2023 – Jan 2027&nbsp;&nbsp;/&nbsp;&nbsp;8th Semester
+                <p className="mt-1.5 font-mono text-[12px] sm:whitespace-nowrap tracking-[0.08em] text-muted md:text-[13px] md:tracking-[0.12em]">
+                  <span className="whitespace-nowrap">Feb 2023 – Jan 2027</span>
+                  <span aria-hidden className="hidden sm:inline">&nbsp;&nbsp;/&nbsp;&nbsp;</span>
+                  <span className="block whitespace-nowrap sm:inline">8th Semester</span>
                 </p>
               </div>
             </div>
@@ -52,9 +54,9 @@ export default function Education() {
 
             <ul className="mt-8 space-y-6">
               {HIGHLIGHTS.map((h, i) => (
-                <motion.li key={i} {...reveal} transition={{ ...reveal.transition, delay: 0.15 + i * 0.1 }} className="flex gap-4">
-                  <Award size={18} strokeWidth={1.5} aria-hidden className="mt-1 shrink-0 text-accent" />
-                  <p className="text-base leading-relaxed text-muted md:text-[17px]">{h}</p>
+                <motion.li key={i} {...reveal} transition={{ ...reveal.transition, delay: 0.15 + i * 0.1 }} className="flex gap-3 sm:gap-4">
+                  <Award size={16} strokeWidth={1.5} aria-hidden className="mt-1 shrink-0 text-accent sm:h-[18px] sm:w-[18px]" />
+                  <p className="min-w-0 hyphens-auto text-justify text-[15px] leading-relaxed text-muted sm:text-base md:text-[17px]">{h}</p>
                 </motion.li>
               ))}
             </ul>
