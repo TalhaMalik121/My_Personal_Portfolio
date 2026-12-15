@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import ExternalLink from "./ui/ExternalLink";
 import RollText from "./ui/RollText";
-import { reveal, SOCIALS } from "../lib/utils";
+import { EMAIL, reveal, SOCIALS } from "../lib/utils";
 
 const links = [
   { label: "GitHub", href: SOCIALS.github },
@@ -34,7 +34,30 @@ export default function Footer() {
           </a>
         </div>
 
-        <div className="mt-20 grid gap-6 border-t border-line pt-6 text-xs text-muted md:grid-cols-3 md:items-center">
+        {/* Quick facts */}
+        <motion.dl {...reveal} className="mt-16 grid gap-8 border-t border-line pt-10 sm:grid-cols-3 md:mt-24">
+          <div>
+            <dt className="label">Email</dt>
+            <dd className="mt-3 text-lg font-medium tracking-tight text-ink md:text-xl">
+              <a href={SOCIALS.email} className="underline decoration-ink/25 underline-offset-[6px] transition-colors duration-500 hover:decoration-accent">
+                {EMAIL}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt className="label">Based in</dt>
+            <dd className="mt-3 text-lg font-medium tracking-tight text-ink md:text-xl">Pakistan · PKT (UTC+5)</dd>
+          </div>
+          <div>
+            <dt className="label">Status</dt>
+            <dd className="mt-3 flex items-center gap-2.5 text-lg font-medium tracking-tight text-ink md:text-xl">
+              <span aria-hidden className="h-2 w-2 rounded-full bg-accent" />
+              Available for work
+            </dd>
+          </div>
+        </motion.dl>
+
+        <div className="mt-12 grid gap-6 border-t border-line pt-6 text-xs text-muted md:grid-cols-3 md:items-center">
           <p className="flex items-center gap-3">
             <img src="/logo.svg" alt="" width="24" height="24" className="h-6 w-6 rounded-md ring-1 ring-white/10" />© {new Date().getFullYear()} Muhammad
             Talha. All rights reserved.

@@ -162,10 +162,10 @@ function ProjectCard({ p, index }) {
 
       <div className="mt-5 flex items-center justify-between gap-4">
         <CategoryTag category={p.category} />
-        <p className="truncate font-mono text-[11px] text-muted">{p.tags.join(" · ")}</p>
+        <p className="truncate font-mono text-[12px] text-muted">{p.tags.join(" · ")}</p>
       </div>
       <h3 className="mt-3 text-2xl font-medium tracking-tight text-ink md:text-[1.75rem]">{p.name}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-muted">{p.desc}</p>
+      <p className="mt-2 text-[15px] leading-relaxed text-muted">{p.desc}</p>
       <div className="mt-4 flex flex-wrap gap-2">
         {linksFor(p).map((l) => (
           <LinkPill key={l.label} {...l} />
@@ -258,10 +258,10 @@ function FeaturedFYP() {
       <div className="grid gap-2 xl:grid-cols-12">
         <div className="flex flex-col p-5 sm:p-8 xl:col-span-5 xl:p-10">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full bg-ink px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-background">
+            <span className="inline-flex items-center gap-2 rounded-full bg-ink px-3 py-1.5 font-mono text-[12px] uppercase tracking-[0.16em] text-background">
               <GraduationCap size={12} aria-hidden /> Final Year Project
             </span>
-            <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
+            <span className="inline-flex items-center gap-2 font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-accent">
               <span aria-hidden className="h-2 w-2 rounded-full bg-accent" />
               In progress
             </span>
@@ -274,7 +274,7 @@ function FeaturedFYP() {
 
           <ul className="mb-10 mt-6 flex flex-wrap gap-2">
             {FYP.tags.map((t) => (
-              <li key={t} className="rounded-full border border-line px-3 py-1 font-mono text-[11px] text-muted">
+              <li key={t} className="rounded-full border border-line px-3 py-1 font-mono text-[12px] text-muted">
                 {t}
               </li>
             ))}
@@ -283,7 +283,7 @@ function FeaturedFYP() {
           <dl className="mt-auto grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6 md:grid-cols-4 xl:grid-cols-2">
             {FYP.meta.map((m) => (
               <div key={m.k} className={m.wide ? "col-span-2" : undefined}>
-                <dt className="label !text-[11px]">{m.k}</dt>
+                <dt className="label">{m.k}</dt>
                 <dd className="mt-1.5 whitespace-nowrap text-sm text-ink">{m.v}</dd>
               </div>
             ))}
@@ -335,7 +335,7 @@ export default function Projects() {
                   {selected && (
                     <motion.span layoutId="filter-line" aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-ink" transition={{ type: "spring", stiffness: 380, damping: 34 }} />
                   )}
-                  <span className="font-mono text-[11px] text-muted">
+                  <span className="font-mono text-[12px] text-muted">
                     <span className="sr-only">(</span>
                     {String(count).padStart(2, "0")}
                     <span className="sr-only"> projects)</span>

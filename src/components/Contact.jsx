@@ -154,7 +154,7 @@ export default function Contact() {
 
             <div className="mt-12 border-t border-line pt-8">
               <p className="flex items-start gap-2.5 text-ink">
-                <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+                <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                 Open to internships, freelance work &amp; collaborations.
               </p>
               <p className="mt-2 text-sm text-muted">I usually reply within a day.</p>

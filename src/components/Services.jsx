@@ -70,7 +70,7 @@ function ServiceCard({ service, index, total, progress }) {
                 <span aria-hidden className="font-mono text-[11px] text-faint">0{i + 1}</span>
                 <span className="whitespace-nowrap text-lg font-medium tracking-tight text-ink transition-transform duration-700 ease-expo group-hover:translate-x-1.5">{f.name}</span>
               </span>
-              <span className="pl-8 text-sm text-muted sm:pl-0 sm:text-right">{f.details}</span>
+              <span className="pl-8 text-[15px] text-muted sm:pl-0 sm:text-right">{f.details}</span>
             </li>
           ))}
         </ul>

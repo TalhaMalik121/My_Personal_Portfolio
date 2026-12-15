@@ -121,7 +121,7 @@ function MobileNav({ active, scrolled, onDark }) {
               <span className="flex flex-col leading-none">
                 <span className="text-[13px] font-medium text-ink">Muhammad Talha</span>
                 <span className="mt-1 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
                   Available
                 </span>
               </span>
@@ -190,7 +190,7 @@ function MobileNav({ active, scrolled, onDark }) {
                 ))}
               </div>
               <p className="label flex items-center gap-2">
-                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
                 Available for work
               </p>
             </div>
@@ -274,7 +274,7 @@ export default function Navbar() {
                   >
                     <span aria-hidden className="relative flex h-1.5 w-1.5 items-center justify-center">
                       {active === item.id && (
-                        <motion.span layoutId="nav-dot" className="absolute h-1.5 w-1.5 rounded-full bg-ink" transition={{ type: "spring", stiffness: 380, damping: 34 }} />
+                        <motion.span layoutId="nav-dot" className="absolute h-1.5 w-1.5 rounded-full bg-accent" transition={{ type: "spring", stiffness: 380, damping: 34 }} />
                       )}
                     </span>
                     <RollText>{item.label}</RollText>

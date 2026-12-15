@@ -11,6 +11,7 @@ function Portrait() {
   return (
     <div ref={ref}>
       <ClipReveal as="figure" duration={1.6} data-cursor="Talha" className="group relative aspect-[5/4] overflow-hidden rounded-2xl bg-surface md:aspect-[4/5]">
+        <div className="absolute inset-0 animate-kenburns [animation-delay:-6s]">
         <motion.img
           src="/Img4-1400.jpg"
           alt="Portrait of Muhammad Talha, AI Engineer and Software Engineer"
@@ -18,6 +19,7 @@ function Portrait() {
           style={{ y, scale: 1.18 }}
           className="absolute inset-0 h-full w-full object-cover object-[50%_12%] md:object-[50%_25%]"
         />
+        </div>
         {/* light shade only behind the caption */}
         <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/40 to-transparent" />
         <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">
@@ -64,7 +66,7 @@ export default function About() {
             <dl className="mt-12 grid grid-cols-3 border-t border-line md:mt-16">
               {stats.map((s, i) => (
                 <motion.div key={s.label} {...reveal} transition={{ ...reveal.transition, delay: 0.1 + i * 0.1 }} className="flex flex-col-reverse border-r border-line py-7 pr-4 last:border-r-0 [&:not(:first-child)]:pl-4 md:[&:not(:first-child)]:pl-6">
-                  <dt className="label mt-3 !text-[11px] md:!text-[11px]">{s.label}</dt>
+                  <dt className="label mt-3">{s.label}</dt>
                   <dd className="whitespace-nowrap text-[clamp(1.5rem,3.4vw,3rem)] font-medium leading-none tracking-tightest text-ink">{s.value}</dd>
                 </motion.div>
               ))}

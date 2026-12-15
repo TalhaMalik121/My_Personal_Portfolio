@@ -11,6 +11,30 @@ const wrap = (min, max, v) => {
  * Eases to a near-stop on hover, and stays still for reduced-motion users.
  */
 function VelocityRow({ children, baseVelocity = 1 }) {
+  // Touch screens: a plain CSS loop (no hover state that can get stuck)
+  const [touch] = useState(() => typeof window !== "undefined" && !window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+  if (touch) return <CssRow baseVelocity={baseVelocity}>{children}</CssRow>;
+  return <JsRow baseVelocity={baseVelocity}>{children}</JsRow>;
+}
+
+function CssRow({ children, baseVelocity }) {
+  return (
+    <div className="flex overflow-hidden whitespace-nowrap">
+      <div
+        className="flex flex-nowrap animate-marquee will-change-transform"
+        style={{ "--marquee-duration": `${Math.round(45 / Math.abs(baseVelocity))}s`, animationDirection: baseVelocity < 0 ? "normal" : "reverse" }}
+      >
+        {[0, 1, 2, 3].map((k) => (
+          <div key={k} className="flex shrink-0 items-center">
+            {children}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function JsRow({ children, baseVelocity }) {
   const baseX = useMotionValue(0);
   const { scrollY } = useScroll();
   const smooth = useSpring(useVelocity(scrollY), { damping: 50, stiffness: 300 });
@@ -37,8 +61,8 @@ function VelocityRow({ children, baseVelocity = 1 }) {
   return (
     <div
       className="flex overflow-hidden whitespace-nowrap"
-      onMouseEnter={() => (hovered.current = true)}
-      onMouseLeave={() => (hovered.current = false)}
+      onPointerEnter={(e) => e.pointerType === "mouse" && (hovered.current = true)}
+      onPointerLeave={() => (hovered.current = false)}
     >
       <motion.div style={{ x }} className="flex flex-nowrap will-change-transform">
         {[0, 1, 2, 3].map((k) => (
@@ -88,8 +112,8 @@ export default function Marquee() {
         <div className="mt-6 md:mt-8">
           <VelocityRow baseVelocity={0.8}>
             {TECH.map((t) => (
-              <span key={t.name} className="flex items-center gap-3 px-6 text-lg font-medium text-faint md:px-9 md:text-xl">
-                <img src={t.icon} alt="" className="h-6 w-6 object-contain opacity-60 grayscale" />
+              <span key={t.name} className="flex items-center gap-3 px-6 text-lg font-medium text-muted md:px-9 md:text-xl">
+                <img src={t.icon} alt="" className="h-6 w-6 object-contain" />
                 {t.name}
               </span>
             ))}

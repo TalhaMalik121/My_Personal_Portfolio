@@ -31,7 +31,7 @@ const STATS = [
 ];
 
 const YEAR = new Date().getFullYear();
-const PILL = "flex items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-white backdrop-blur-md";
+const PILL = "flex items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-white/10 px-3 py-1.5 font-mono text-[12px] uppercase tracking-[0.14em] text-white backdrop-blur-md";
 
 /** Local time in Pakistan (minutes only, so nothing ticks distractingly). */
 function LocalTime() {
@@ -87,8 +87,8 @@ export default function Hero() {
             </span>{" "}
             PKT
           </span>
-          <span className="order-1 flex items-center gap-2 justify-self-start whitespace-nowrap rounded-full border border-emerald-600/20 bg-emerald-500/10 py-1.5 pl-2.5 pr-3 font-mono text-[11px] uppercase tracking-[0.16em] text-emerald-800 sm:order-none sm:justify-self-end lg:col-span-3 lg:text-[11px]">
-            <span aria-hidden className="h-2 w-2 rounded-full bg-emerald-500" />
+          <span className="order-1 flex items-center gap-2 justify-self-start whitespace-nowrap rounded-full border border-accent/30 bg-accent/10 py-1.5 pl-2.5 pr-3 font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-accent sm:order-none sm:justify-self-end lg:col-span-3">
+            <span aria-hidden className="h-2 w-2 rounded-full bg-accent" />
             Available for work
           </span>
         </motion.div>
@@ -113,9 +113,9 @@ export default function Hero() {
                 Talha<span className="text-accent">.</span>
               </motion.span>
               <motion.span variants={fade} custom={1} className="mb-[0.2em] hidden border-l border-line pl-5 font-mono text-[12px] font-medium uppercase leading-relaxed tracking-[0.18em] text-ink/75 lg:block">
-                AI Engineering
+                From training
                 <br />
-                <span className="text-ink">+ Software Engineering</span>
+                <span className="text-ink">→ to production</span>
               </motion.span>
             </span>
           </motion.h1>
@@ -145,16 +145,19 @@ export default function Hero() {
                 aria-hidden
                 variants={fade}
                 custom={4}
-                className="pointer-events-none absolute -inset-6 -z-10 rounded-[3rem] bg-[radial-gradient(closest-side,rgb(var(--accent)/0.22),rgb(var(--accent-2)/0.12)_60%,transparent)] blur-2xl"
-              />
+                className="pointer-events-none absolute -inset-6 -z-10"
+              >
+                <div className="h-full w-full animate-breathe rounded-[3rem] bg-[radial-gradient(closest-side,rgb(var(--accent)/0.26),rgb(var(--accent-2)/0.12)_60%,transparent)] blur-2xl" />
+              </motion.div>
               <motion.div variants={fade} custom={3} aria-hidden className="absolute -inset-1.5 rounded-[2.1rem] border border-ink/10 bg-surface/40 lg:-inset-3 lg:rounded-[2.6rem]" />
-              <div className="group relative h-[calc(100svh-22.5rem)] max-h-[30rem] min-h-[15rem] overflow-hidden rounded-[1.75rem] border border-ink/10 bg-ink shadow-[0_1px_0_rgba(255,255,255,0.6),0_40px_80px_-35px_rgba(20,24,60,0.55),0_12px_30px_-18px_rgba(20,24,60,0.35)] sm:aspect-[4/5] sm:h-auto sm:max-h-none sm:min-h-0 lg:aspect-auto lg:h-full lg:rounded-[2rem]">
+              <div className="group relative h-[calc(100svh-22.5rem)] max-h-[30rem] animate-float min-h-[15rem] overflow-hidden rounded-[1.75rem] border border-ink/10 bg-ink shadow-[0_1px_0_rgba(255,255,255,0.6),0_40px_80px_-35px_rgba(20,24,60,0.55),0_12px_30px_-18px_rgba(20,24,60,0.35)] sm:aspect-[4/5] sm:h-auto sm:max-h-none sm:min-h-0 lg:aspect-auto lg:h-full lg:rounded-[2rem]">
                 <motion.div
                   initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
                   animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
                   transition={{ duration: 1.5, ease: EASE, delay: 0.35 }}
                   className="absolute inset-0"
                 >
+                  <div className="h-full w-full animate-kenburns">
                   <motion.img
                     src="/Img1.jpg"
                     alt="Muhammad Talha — AI Engineer and Software Engineer"
@@ -162,23 +165,13 @@ export default function Hero() {
                     style={{ scale: imgScale }}
                     className="h-full w-full object-cover object-[50%_22%] sm:object-[50%_18%]"
                   />
-                  {/* light shade only behind the tags at the bottom */}
-                  <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/35 to-transparent" />
+                  </div>
+                  {/* light shade only behind the phone tags */}
+                  <div className="absolute inset-x-0 bottom-0 h-1/4 sm:hidden bg-gradient-to-t from-black/35 to-transparent" />
                 </motion.div>
                 <div aria-hidden className="pointer-events-none absolute inset-0 z-10 rounded-[inherit] ring-1 ring-inset ring-white/10" />
-                {/* Desktop tags */}
-                <motion.div variants={fade} custom={6} className="absolute inset-x-0 bottom-0 z-20 hidden items-end justify-between gap-2 p-4 lg:flex">
-                  <span className={PILL}>
-                    <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
-                    AI Engineer
-                  </span>
-                  <span className={PILL}>
-                    <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                    Open to work
-                  </span>
-                </motion.div>
                 {/* Phone tags */}
-                <motion.div variants={fade} custom={6} className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-between p-4 sm:hidden">
+                <motion.div variants={fade} custom={6} className="theme-dark absolute inset-x-0 bottom-0 z-20 flex items-center justify-between p-4 sm:hidden">
                   <span className={PILL}>
                     <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
                     AI Engineer
@@ -262,7 +255,7 @@ export default function Hero() {
             <dl className="mt-7 grid grid-cols-3 border-t border-line sm:max-w-md">
               {STATS.map((st) => (
                 <div key={st.label} className="flex flex-col-reverse border-r border-line pr-3 pt-4 last:border-r-0 [&:not(:first-child)]:pl-4">
-                  <dt className="label mt-2 whitespace-nowrap !text-[11px]">{st.label}</dt>
+                  <dt className="label mt-2 whitespace-nowrap">{st.label}</dt>
                   <dd className="text-2xl font-medium leading-none tracking-tight text-ink lg:text-[1.7rem]">{st.value}</dd>
                 </div>
               ))}
