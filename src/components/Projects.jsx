@@ -195,7 +195,7 @@ function ProjectCard({ p, index }) {
           <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-1.5 text-xs font-medium text-background transition-colors duration-500 group-hover:bg-accent">
             {mainLabel(p)} <ArrowUpRight size={12} aria-hidden />
           </span>
-          <span aria-hidden className="absolute right-4 top-4 rounded-full border border-line bg-surface/80 px-2.5 py-1 font-mono text-[10px] text-ink backdrop-blur-md">
+          <span aria-hidden className="absolute right-4 top-4 rounded-full border border-line bg-surface/80 px-2.5 py-1 font-mono text-[11px] text-ink backdrop-blur-md">
             {String(index + 1).padStart(2, "0")}
           </span>
         </ClipReveal>
@@ -275,7 +275,7 @@ function FypVisual() {
             <span className="h-2 w-2 rounded-full bg-white/20" />
             <span className="h-2 w-2 rounded-full bg-white/20" />
           </span>
-          <span className="mx-auto max-w-[60%] truncate rounded-full bg-white/[0.06] px-3 py-0.5 font-mono text-[9px] tracking-[0.12em] text-white/60">
+          <span className="mx-auto max-w-[60%] truncate rounded-full bg-white/[0.06] px-3 py-0.5 font-mono text-[10px] tracking-[0.12em] text-white/60">
             educatio-ai · landing
           </span>
           <span className="w-[34px]" />
@@ -299,10 +299,10 @@ function FeaturedFYP() {
       <div className="grid gap-2 xl:grid-cols-12">
         <div className="flex flex-col p-5 sm:p-8 xl:col-span-5 xl:p-10">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full bg-ink px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-background">
+            <span className="inline-flex items-center gap-2 rounded-full bg-ink px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-background">
               <GraduationCap size={12} aria-hidden /> Final Year Project
             </span>
-            <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
+            <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
               <span aria-hidden className="h-2 w-2 rounded-full bg-accent" />
               In progress
             </span>
@@ -324,7 +324,7 @@ function FeaturedFYP() {
           <dl className="mt-auto grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6 md:grid-cols-4 xl:grid-cols-2">
             {FYP.meta.map((m) => (
               <div key={m.k} className={m.wide ? "col-span-2" : undefined}>
-                <dt className="label !text-[10px]">{m.k}</dt>
+                <dt className="label !text-[11px]">{m.k}</dt>
                 <dd className="mt-1.5 whitespace-nowrap text-sm text-ink">{m.v}</dd>
               </div>
             ))}
@@ -382,7 +382,7 @@ export default function Projects() {
                   {selected && (
                     <motion.span layoutId="filter-line" aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-ink" transition={{ type: "spring", stiffness: 380, damping: 34 }} />
                   )}
-                  <span className="font-mono text-[10px] text-muted">
+                  <span className="font-mono text-[11px] text-muted">
                     <span className="sr-only">(</span>
                     {String(count).padStart(2, "0")}
                     <span className="sr-only"> projects)</span>

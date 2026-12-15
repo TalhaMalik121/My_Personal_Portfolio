@@ -42,7 +42,7 @@ export default function Education() {
               </span>
               <div>
                 <h3 className="text-lg font-normal tracking-tight text-ink md:text-xl">COMSATS University Islamabad, Wah Campus</h3>
-                <p className="mt-1.5 whitespace-nowrap font-mono text-[10px] tracking-[0.08em] text-muted sm:text-[11px] md:text-xs md:tracking-[0.12em]">
+                <p className="mt-1.5 whitespace-nowrap font-mono text-[11px] tracking-[0.08em] text-muted sm:text-[11px] md:text-xs md:tracking-[0.12em]">
                   Feb 2023 – Jan 2027&nbsp;&nbsp;/&nbsp;&nbsp;8th Semester
                 </p>
               </div>

@@ -120,7 +120,7 @@ function MobileNav({ active, scrolled, onDark }) {
               <img src="/logo.svg" alt="" width="36" height="36" className="h-9 w-9 rounded-full ring-1 ring-white/10" />
               <span className="flex flex-col leading-none">
                 <span className="text-[13px] font-medium text-ink">Muhammad Talha</span>
-                <span className="mt-1 flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+                <span className="mt-1 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
                   <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                   Available
                 </span>

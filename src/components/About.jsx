@@ -63,7 +63,7 @@ export default function About() {
             <dl className="mt-12 grid grid-cols-3 border-t border-line md:mt-16">
               {stats.map((s, i) => (
                 <motion.div key={s.label} {...reveal} transition={{ ...reveal.transition, delay: 0.1 + i * 0.1 }} className="flex flex-col-reverse border-r border-line py-7 pr-4 last:border-r-0 [&:not(:first-child)]:pl-4 md:[&:not(:first-child)]:pl-6">
-                  <dt className="label mt-3 !text-[10px] md:!text-[11px]">{s.label}</dt>
+                  <dt className="label mt-3 !text-[11px] md:!text-[11px]">{s.label}</dt>
                   <dd className="whitespace-nowrap text-[clamp(1.5rem,3.4vw,3rem)] font-medium leading-none tracking-tightest text-ink">{s.value}</dd>
                 </motion.div>
               ))}

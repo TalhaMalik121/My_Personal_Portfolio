@@ -95,7 +95,7 @@ export default function Skills() {
                         {s.icon ? (
                           <img src={s.icon} alt="" className="h-4 w-4 object-contain" />
                         ) : (
-                          <span className="font-mono text-[10px] font-medium text-accent">{s.name[0]}</span>
+                          <span className="font-mono text-[11px] font-medium text-accent">{s.name[0]}</span>
                         )}
                       </span>
                       <span className="truncate whitespace-nowrap text-[13px] text-ink sm:text-sm">{s.name}</span>

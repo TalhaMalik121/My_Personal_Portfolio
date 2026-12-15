@@ -9,14 +9,14 @@
   --bg: 244 242 237;
   --surface: 251 250 247;
   --elevated: 236 233 226;
-  --ink: 17 16 20;
-  --muted: 99 97 105;
-  --faint: 160 157 165;
-  --accent: 51 85 255;
-  --line: rgba(24, 20, 14, 0.09);
-  --display-from: #111014;
-  --display-mid: #2a2930;
-  --display-to: #5c5a63;
+  --ink: 14 13 18;
+  --muted: 74 72 81;      /* #4A4851 · ~8:1 on paper */
+  --faint: 112 109 118;   /* #706D76 · ~4.6:1, still readable */
+  --accent: 45 75 255;    /* #2D4BFF electric blue */
+  --line: rgba(24, 20, 14, 0.12);
+  --display-from: #0e0d12;
+  --display-mid: #1b1a20;
+  --display-to: #3a3941;
   --dim-from: #8d8b93;
   --dim-to: #b9b6bd;
 }
@@ -24,14 +24,14 @@
   --bg: 13 13 15;
   --surface: 21 21 24;
   --elevated: 30 30 34;
-  --ink: 238 236 231;
-  --muted: 148 146 153;
-  --faint: 92 91 98;
-  --accent: 132 154 255;
-  --line: rgba(255, 255, 255, 0.09);
+  --ink: 243 241 236;
+  --muted: 170 168 176;
+  --faint: 128 126 134;
+  --accent: 140 160 255;
+  --line: rgba(255, 255, 255, 0.12);
   --display-from: #ffffff;
-  --display-mid: #c9c7cc;
-  --display-to: #77757d;
+  --display-mid: #e4e2e7;
+  --display-to: #a3a1a9;
   --dim-from: #6f6d75;
   --dim-to: #3c3b41;
   color: rgb(var(--ink));
@@ -97,7 +97,7 @@
   }
 
   .label {
-    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-muted;
+    @apply font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-muted;
   }
 
   .hairline {
@@ -139,7 +139,7 @@
     font-weight: 400;
     letter-spacing: -0.015em;
     padding-right: 0.06em;
-    color: rgb(var(--muted));
+    color: rgb(var(--ink));
   }
 
   /* Hairline card: 1px border + top inner highlight + soft layered shadow */

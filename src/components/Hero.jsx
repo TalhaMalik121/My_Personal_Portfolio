@@ -31,7 +31,7 @@ const STATS = [
 ];
 
 const YEAR = new Date().getFullYear();
-const PILL = "flex items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-white/10 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-white backdrop-blur-md";
+const PILL = "flex items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-white/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-white backdrop-blur-md";
 
 /** Local time in Pakistan (minutes only, so nothing ticks distractingly). */
 function LocalTime() {
@@ -88,7 +88,7 @@ export default function Hero() {
             </span>{" "}
             PKT
           </span>
-          <span className="order-1 flex items-center gap-2 justify-self-start whitespace-nowrap rounded-full border border-emerald-600/20 bg-emerald-500/10 py-1.5 pl-2.5 pr-3 font-mono text-[10px] uppercase tracking-[0.16em] text-emerald-800 sm:order-none sm:justify-self-end lg:col-span-3 lg:text-[11px]">
+          <span className="order-1 flex items-center gap-2 justify-self-start whitespace-nowrap rounded-full border border-emerald-600/20 bg-emerald-500/10 py-1.5 pl-2.5 pr-3 font-mono text-[11px] uppercase tracking-[0.16em] text-emerald-800 sm:order-none sm:justify-self-end lg:col-span-3 lg:text-[11px]">
             <span aria-hidden className="h-2 w-2 rounded-full bg-emerald-500" />
             Available for work
           </span>
@@ -239,7 +239,7 @@ export default function Hero() {
             <dl className="mt-7 grid grid-cols-3 border-t border-line sm:max-w-md lg:max-w-sm">
               {STATS.map((st) => (
                 <div key={st.label} className="flex flex-col-reverse border-r border-line pr-3 pt-4 last:border-r-0 [&:not(:first-child)]:pl-4">
-                  <dt className="label mt-2 whitespace-nowrap !text-[10px]">{st.label}</dt>
+                  <dt className="label mt-2 whitespace-nowrap !text-[11px]">{st.label}</dt>
                   <dd className="text-2xl font-medium leading-none tracking-tight text-ink lg:text-[1.7rem]">{st.value}</dd>
                 </div>
               ))}
