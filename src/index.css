@@ -152,6 +152,10 @@
     color: transparent;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
+    /* Room for serif descenders (g, y, j, p): background-clip:text only paints
+       inside the box, so extend it downward without shifting the layout */
+    padding-bottom: 0.22em;
+    margin-bottom: -0.22em;
   }
 
   /* Hairline card: 1px border + top inner highlight + soft layered shadow */

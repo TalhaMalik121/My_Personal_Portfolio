@@ -51,7 +51,7 @@ export default function MaskText({
             }
             index += 1;
             return (
-              <span key={index} className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-top">
+              <span key={index} className="-mb-[0.24em] inline-block overflow-hidden pb-[0.24em] align-top">
                 <motion.span variants={word} className={cn("inline-block will-change-transform", hl && highlightClass)}>
                   {w}
                 </motion.span>
