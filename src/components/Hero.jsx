@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import ExternalLink from "./ui/ExternalLink";
 import RollText from "./ui/RollText";
 import { useIsDesktop } from "../lib/useMediaQuery";
@@ -70,7 +70,7 @@ export default function Hero() {
         {/* Meta row */}
         <div>
         <motion.div variants={fade} custom={0} className="grid grid-cols-2 items-center gap-4 lg:grid-cols-12 lg:gap-6">
-          <span className="label order-2 justify-self-end whitespace-nowrap sm:order-none sm:justify-self-auto lg:col-span-4">
+          <span className="label order-2 justify-self-end whitespace-nowrap sm:order-none sm:justify-self-auto lg:col-span-6">
             <span className="sm:hidden">
               PK&nbsp;·&nbsp;
               <span className="text-ink">
@@ -80,14 +80,14 @@ export default function Hero() {
             <span className="hidden sm:inline lg:hidden">Portfolio ©{YEAR}</span>
             <span className="hidden lg:inline">AI Engineer &amp; Software Engineer</span>
           </span>
-          <span className="label hidden lg:col-span-5 lg:block">
+          <span className="label hidden lg:col-span-4 lg:block lg:justify-self-end">
             Based in Pakistan&nbsp;&nbsp;·&nbsp;&nbsp;
             <span className="text-ink">
               <LocalTime />
             </span>{" "}
             PKT
           </span>
-          <span className="order-1 flex items-center gap-2 justify-self-start whitespace-nowrap rounded-full border border-accent/30 bg-accent/10 py-1.5 pl-2.5 pr-3 font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-accent sm:order-none sm:justify-self-end lg:col-span-3">
+          <span className="order-1 flex items-center gap-2 justify-self-start whitespace-nowrap rounded-full border border-accent/30 bg-accent/10 py-1.5 pl-2.5 pr-3 font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-accent sm:order-none sm:justify-self-end lg:col-span-2">
             <span aria-hidden className="h-2 w-2 rounded-full bg-accent" />
             Available for work
           </span>
@@ -95,13 +95,13 @@ export default function Hero() {
         </div>
 
         {/* Name + portrait */}
-        <div className="mt-auto grid grid-cols-12 items-end gap-x-4 gap-y-4 pt-5 sm:gap-x-8 sm:gap-y-8 sm:pt-6 lg:gap-6 lg:pt-10">
+        <div className="mt-auto grid grid-cols-12 items-end gap-x-4 gap-y-4 pt-5 sm:gap-x-8 sm:gap-y-8 sm:pt-6 lg:items-center lg:gap-x-10 lg:pt-12">
           {/* Name column: on desktop the intro + actions sit right under the name */}
           <motion.div
             style={isDesktop ? { y: nameY } : undefined}
-            className="order-2 col-span-12 sm:order-none sm:col-span-12 lg:col-span-8 lg:self-center"
+            className="order-2 col-span-12 sm:order-none sm:col-span-12 lg:col-span-7"
           >
-          <motion.h1 className="relative z-10 mt-1 flex flex-wrap gap-x-[0.24em] text-[clamp(2.3rem,10.4vw,6rem)] font-medium leading-[0.92] tracking-tightest sm:mt-0 lg:block lg:text-[clamp(3.4rem,8.2vw,8.25rem)]">
+          <motion.h1 className="relative z-10 mt-1 flex flex-wrap gap-x-[0.24em] text-[clamp(2.3rem,10.4vw,6rem)] font-medium leading-[0.92] tracking-tightest sm:mt-0 lg:block lg:text-[clamp(3.4rem,8.8vw,9.25rem)]">
             <span className="sr-only">Muhammad Talha, AI Engineer: machine learning, LLMs, RAG and computer vision</span>
             <span aria-hidden className="block overflow-hidden pb-[0.06em]">
               <motion.span variants={line} custom={0} className="text-silver -ml-[0.07em] block">
@@ -139,8 +139,8 @@ export default function Hero() {
           </motion.div>
 
           {/* Portrait */}
-          <motion.div style={isDesktop ? { y: portraitY } : undefined} className="order-1 col-span-12 flex sm:order-none sm:col-span-6 lg:col-span-4 lg:justify-end lg:self-stretch">
-            <div className="relative w-full lg:h-full lg:max-w-[20rem] xl:max-w-[23rem]" data-cursor="Hello">
+          <motion.div style={isDesktop ? { y: portraitY } : undefined} className="order-1 col-span-12 flex sm:order-none sm:col-span-6 lg:col-span-5 lg:justify-end">
+            <div className="relative w-full animate-float lg:max-w-[24rem] xl:max-w-[26rem]" data-cursor="Hello">
               <motion.div
                 aria-hidden
                 variants={fade}
@@ -150,7 +150,7 @@ export default function Hero() {
                 <div className="h-full w-full animate-breathe rounded-[3rem] bg-[radial-gradient(closest-side,rgb(var(--accent)/0.26),rgb(var(--accent-2)/0.12)_60%,transparent)] blur-2xl" />
               </motion.div>
               <motion.div variants={fade} custom={3} aria-hidden className="absolute -inset-1.5 rounded-[2.1rem] border border-ink/10 bg-surface/40 lg:-inset-3 lg:rounded-[2.6rem]" />
-              <div className="group relative h-[calc(100svh-22.5rem)] max-h-[30rem] animate-float min-h-[15rem] overflow-hidden rounded-[1.75rem] border border-ink/10 bg-ink shadow-[0_1px_0_rgba(255,255,255,0.6),0_40px_80px_-35px_rgba(20,24,60,0.55),0_12px_30px_-18px_rgba(20,24,60,0.35)] sm:aspect-[4/5] sm:h-auto sm:max-h-none sm:min-h-0 lg:aspect-auto lg:h-full lg:rounded-[2rem]">
+              <div className="group relative h-[calc(100svh-22.5rem)] max-h-[30rem] min-h-[15rem] overflow-hidden rounded-[1.75rem] border border-ink/10 bg-ink shadow-[0_1px_0_rgba(255,255,255,0.6),0_40px_80px_-35px_rgba(20,24,60,0.55),0_12px_30px_-18px_rgba(20,24,60,0.35)] sm:aspect-[4/5] sm:h-auto sm:max-h-none sm:min-h-0 lg:rounded-[2rem]">
                 <motion.div
                   initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
                   animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
@@ -220,7 +220,7 @@ export default function Hero() {
         </div>
 
         {/* Bottom row */}
-        <motion.div className="mt-5 grid gap-9 border-t border-line pt-5 sm:mt-10 sm:grid-cols-2 sm:items-end sm:gap-x-10 sm:pt-7 lg:mt-8 lg:grid-cols-12 lg:items-stretch lg:gap-6">
+        <motion.div className="mt-5 grid gap-9 border-t border-line pt-5 sm:mt-10 sm:grid-cols-2 sm:items-end sm:gap-x-10 sm:pt-7 lg:mt-12 lg:grid-cols-12 lg:items-start lg:gap-x-10 lg:gap-y-6 lg:pt-8">
           <motion.div variants={fade} custom={1} className="sm:hidden">
             <p className="hidden max-w-md text-base leading-relaxed text-ink/85 lg:block">
               AI Engineer building production-ready machine learning: deep learning, NLP & LLMs, RAG chatbots, computer vision and agentic AI, shipped
@@ -241,7 +241,7 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          <motion.div variants={fade} custom={0} className="lg:col-span-7">
+          <motion.div variants={fade} custom={0} className="lg:order-1 lg:col-span-7">
             <p className="label mb-3">Currently building</p>
             <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-[15px] font-medium tracking-tight text-ink lg:text-base">
               {FOCUS.map((f) => (
@@ -252,7 +252,7 @@ export default function Hero() {
               ))}
             </ul>
 
-            <dl className="mt-7 grid grid-cols-3 border-t border-line sm:max-w-md">
+            <dl className="mt-7 grid grid-cols-3 border-t border-line sm:max-w-md lg:hidden">
               {STATS.map((st) => (
                 <div key={st.label} className="flex flex-col-reverse border-r border-line pr-3 pt-4 last:border-r-0 [&:not(:first-child)]:pl-4">
                   <dt className="label mt-2 whitespace-nowrap">{st.label}</dt>
@@ -262,8 +262,17 @@ export default function Hero() {
             </dl>
           </motion.div>
 
-          <motion.div variants={fade} custom={2} className="order-3 flex items-end justify-between gap-8 sm:justify-end lg:col-span-5">
-            <ul className="flex gap-5 sm:flex-col sm:items-end sm:gap-2.5">
+          <motion.dl variants={fade} custom={1} className="hidden lg:order-2 lg:col-span-5 lg:grid lg:w-full lg:max-w-[26rem] lg:grid-cols-3 lg:justify-self-end">
+            {STATS.map((st) => (
+              <div key={st.label} className="flex flex-col-reverse border-l border-line pl-5">
+                <dt className="label mt-2 whitespace-nowrap">{st.label}</dt>
+                <dd className="text-[2rem] font-medium leading-none tracking-tight text-ink">{st.value}</dd>
+              </div>
+            ))}
+          </motion.dl>
+
+          <motion.div variants={fade} custom={2} className="order-3 flex items-end justify-between gap-8 sm:justify-end lg:order-3 lg:col-span-12 lg:justify-start">
+            <ul className="flex gap-5 sm:flex-col sm:items-end sm:gap-2.5 lg:flex-row lg:items-center lg:gap-8">
               {SOCIAL_LINKS.map((s) => (
                 <li key={s.label}>
                   <ExternalLink href={s.href} className="roll-group group flex items-center gap-1.5 py-1 text-sm font-medium text-ink/85 transition-colors duration-500 hover:text-ink">
@@ -273,13 +282,6 @@ export default function Hero() {
                 </li>
               ))}
             </ul>
-            <a href="#about" className="group hidden items-center gap-3 text-sm font-medium text-ink/85 transition-colors duration-200 hover:text-ink lg:flex">
-              <span className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border border-ink/15 transition-colors duration-500 group-hover:text-background">
-                <span className="absolute inset-0 origin-bottom scale-y-0 rounded-full bg-ink transition-transform duration-500 ease-expo group-hover:scale-y-100" />
-                <ArrowDown size={16} aria-hidden className="relative transition-transform duration-500 ease-expo group-hover:translate-y-0.5" />
-              </span>
-              Scroll to explore
-            </a>
           </motion.div>
         </motion.div>
       </motion.div>
