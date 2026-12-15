@@ -40,6 +40,7 @@
 
 @layer base {
   html {
+    scroll-behavior: smooth;
     /* `clip` (not `hidden`) so position: sticky keeps working */
     overflow-x: clip;
     font-feature-settings: "ss01", "cv11";
@@ -61,16 +62,34 @@
 
   ::selection { background: rgb(var(--accent)); color: #fff; }
 
+  /* Custom cursor replaces the native one on fine pointers */
   @media (pointer: fine) {
     html.has-cursor, html.has-cursor * { cursor: none !important; }
   }
+
+  /* Always-visible keyboard focus (Nielsen #1: visibility of system status) */
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
 }
 
-/* Lenis */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
-.lenis.lenis-stopped { overflow: hidden; }
+/* Lets keyboard users jump past the navigation */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 300;
+  transform: translateY(-200%);
+  border-radius: 9999px;
+  background: rgb(var(--ink));
+  color: rgb(var(--bg));
+  padding: 0.6rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.skip-link:focus { transform: none; }
 
 @layer components {
   .container-x {
@@ -90,10 +109,10 @@ html.lenis, html.lenis body { height: auto; }
     @apply relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full px-6 py-3.5 text-sm font-medium transition-[color,background-color,border-color,transform] duration-500 ease-expo active:scale-[0.97];
   }
   .btn-primary {
-    @apply btn bg-ink text-background shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_10px_24px_-12px_rgba(17,16,20,0.55)];
+    @apply btn bg-ink text-background hover:bg-accent shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_10px_24px_-12px_rgba(17,16,20,0.55)];
   }
   .btn-ghost {
-    @apply btn border border-ink/15 bg-surface/50 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] backdrop-blur hover:border-ink/40;
+    @apply btn border border-ink/15 bg-surface/50 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] backdrop-blur hover:border-ink/40 hover:bg-surface;
   }
 }
 
@@ -138,33 +157,6 @@ html.lenis, html.lenis body { height: auto; }
       0 30px 70px -30px rgba(0, 0, 0, 0.6);
   }
 
-  /* Cursor spotlight: a soft wash + a glowing border that follow the pointer */
-  .spotlight { position: relative; isolation: isolate; }
-  .spotlight::before,
-  .spotlight::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.6s cubic-bezier(0.19, 1, 0.22, 1);
-  }
-  .spotlight::before {
-    z-index: -1;
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent) / 0.07), transparent 60%);
-  }
-  .spotlight::after {
-    z-index: 30;
-    padding: 1px;
-    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent) / 0.75), transparent 70%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  }
-  .spotlight:hover::before,
-  .spotlight:hover::after { opacity: 1; }
-
   .border-mask {
     padding: 1px;
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -178,13 +170,19 @@ html.lenis, html.lenis body { height: auto; }
   }
 }
 
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
 /* ---------- Rolling text hover (pure CSS, GPU-only) ---------- */
-.roll { display: inline-flex; overflow: hidden; line-height: 1.15; vertical-align: top; }
+.roll { position: relative; display: inline-flex; overflow: hidden; line-height: 1.15; vertical-align: top; }
 .roll__char { position: relative; display: inline-block; white-space: pre; }
 .roll__char > span {
   display: inline-block;
   transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
-  transition-delay: calc(var(--i) * 18ms);
+  transition-delay: calc(var(--i) * 15ms);
 }
 .roll__char > span:last-child { position: absolute; left: 0; top: 100%; }
 .roll-group:hover .roll__char > span,
@@ -196,4 +194,5 @@ html.lenis, html.lenis body { height: auto; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+  html { scroll-behavior: auto; }
 }

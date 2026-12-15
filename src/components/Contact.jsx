@@ -1,66 +1,81 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowUpRight, CheckCircle2, AlertCircle } from "lucide-react";
+import { AlertCircle, ArrowUpRight, Check, CheckCircle2, Copy, X } from "lucide-react";
 import SectionHeading from "./ui/SectionHeading";
-import RollText from "./ui/RollText";
-import Magnetic from "./Magnetic";
-import { EASE, SOCIALS } from "../lib/utils";
+import ExternalLink from "./ui/ExternalLink";
+import { cn, EMAIL, reveal, SOCIALS } from "../lib/utils";
 
+const MIN_MESSAGE = 10;
+
+// Error messages say what went wrong and how to fix it (Nielsen #9)
 const schema = z.object({
-  name: z.string().min(2, { message: "Name must be at least 2 characters." }),
-  email: z.string().email({ message: "Please enter a valid email address." }),
-  message: z.string().min(10, { message: "Message must be at least 10 characters." }),
+  name: z.string().trim().min(2, { message: "Please enter your name (at least 2 characters)." }),
+  email: z.string().trim().email({ message: "That email doesn't look right. Check for typos, e.g. name@example.com." }),
+  message: z.string().trim().min(MIN_MESSAGE, { message: `Please add a little more detail (at least ${MIN_MESSAGE} characters).` }),
 });
 
-function Field({ id, label, index, error, textarea, register, ...props }) {
+function Field({ id, label, index, error, hint, textarea, register, ...props }) {
   const Comp = textarea ? "textarea" : "input";
+  const helpId = `${id}-help`;
   return (
-    <div className="group relative">
-      <div className="relative flex gap-5 border-b border-line pt-8">
-        <span className="pt-0.5 font-mono text-[11px] text-faint">{index}</span>
+    <div>
+      <div className={cn("relative flex gap-5 border-b pt-8 transition-colors duration-200 focus-within:border-ink", error ? "border-rose-500" : "border-line")}>
+        <span aria-hidden className="pt-0.5 font-mono text-[11px] text-faint">
+          {index}
+        </span>
         <div className="relative flex-1">
           <Comp
             id={id}
             placeholder=" "
+            aria-invalid={error ? "true" : "false"}
+            aria-describedby={error || hint ? helpId : undefined}
             {...register(id)}
             {...props}
-            className={`peer w-full bg-transparent pb-4 text-lg text-ink outline-none md:text-xl ${textarea ? "resize-none" : ""}`}
+            className={cn("peer w-full bg-transparent pb-4 text-lg text-ink outline-none md:text-xl", textarea && "resize-y")}
           />
           <label
             htmlFor={id}
-            className="pointer-events-none absolute left-0 top-0 origin-left text-lg text-muted transition-all duration-500 ease-expo peer-focus:-translate-y-7 peer-focus:scale-[0.7] peer-focus:text-ink peer-[:not(:placeholder-shown)]:-translate-y-7 peer-[:not(:placeholder-shown)]:scale-[0.7] md:text-xl"
+            className="pointer-events-none absolute left-0 top-0 origin-left text-lg text-muted transition-[transform,color] duration-200 peer-focus:-translate-y-7 peer-focus:scale-[0.7] peer-focus:text-ink peer-[:not(:placeholder-shown)]:-translate-y-7 peer-[:not(:placeholder-shown)]:scale-[0.7] md:text-xl"
           >
             {label}
           </label>
         </div>
-        {/* animated focus line */}
-        <span className="absolute -bottom-px left-0 h-px w-full origin-left scale-x-0 bg-ink transition-transform duration-700 ease-expo group-focus-within:scale-x-100" />
       </div>
-      <AnimatePresence>
-        {error && (
-          <motion.p
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="mt-2 pl-10 text-xs text-rose-600"
-          >
-            {error.message}
-          </motion.p>
-        )}
-      </AnimatePresence>
+      {error ? (
+        <p id={helpId} className="mt-2 flex items-start gap-1.5 pl-10 text-sm text-rose-700">
+          <AlertCircle size={14} aria-hidden className="mt-0.5 shrink-0" />
+          {error.message}
+        </p>
+      ) : hint ? (
+        <p id={helpId} className="mt-2 pl-10 text-xs text-muted">
+          {hint}
+        </p>
+      ) : null}
     </div>
   );
 }
 
-const rise = (d = 0) => ({
-  initial: { opacity: 0, y: 30 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.3 },
-  transition: { duration: 1.2, delay: d, ease: EASE },
-});
+function CopyEmail() {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* clipboard unavailable: the mailto link still works */
+    }
+  };
+  return (
+    <button type="button" onClick={copy} className="mt-3 inline-flex items-center gap-1.5 py-1 text-sm text-muted transition-colors duration-200 hover:text-ink">
+      {copied ? <Check size={14} aria-hidden className="text-emerald-600" /> : <Copy size={14} aria-hidden />}
+      <span aria-live="polite">{copied ? "Copied to clipboard" : "Copy email address"}</span>
+    </button>
+  );
+}
 
 export default function Contact() {
   const [toast, setToast] = useState(null);
@@ -68,26 +83,36 @@ export default function Contact() {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isValid, isSubmitting },
-  } = useForm({ resolver: zodResolver(schema), mode: "onChange" });
+    watch,
+    formState: { errors, isSubmitting },
+  } = useForm({ resolver: zodResolver(schema), mode: "onTouched" });
+
+  const messageLength = (watch("message") || "").trim().length;
+
+  // Success messages clear themselves; errors stay until dismissed
+  useEffect(() => {
+    if (toast?.type !== "success") return;
+    const t = setTimeout(() => setToast(null), 6000);
+    return () => clearTimeout(t);
+  }, [toast]);
 
   const onSubmit = async (data) => {
+    setToast(null);
     try {
       const resp = await fetch("https://formspree.io/f/mrblnyew", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(data),
       });
       if (resp.ok) {
-        setToast({ type: "success", msg: "Message sent — I'll get back to you soon." });
+        setToast({ type: "success", msg: "Message sent. Thanks! I'll get back to you within a day." });
         reset();
       } else {
-        setToast({ type: "error", msg: "Failed to send message. Please try again." });
+        setToast({ type: "error", msg: `Your message couldn't be sent. Your text is still here, so please try again, or email me at ${EMAIL}.` });
       }
-    } catch (e) {
-      setToast({ type: "error", msg: "Network error. Please check your connection." });
+    } catch {
+      setToast({ type: "error", msg: `No connection. Check your internet and try again; your text has been kept.` });
     }
-    setTimeout(() => setToast(null), 5000);
   };
 
   return (
@@ -101,86 +126,102 @@ export default function Contact() {
         />
 
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-5">
+          <motion.div {...reveal} className="lg:col-span-5">
             <div className="sm:grid sm:grid-cols-2 sm:gap-8 lg:block">
-            <motion.div {...rise(0)}>
-              <span className="label">(Email)</span>
-              <a
-                href={SOCIALS.email}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="roll-group group mt-4 flex items-center gap-3 text-[clamp(1.25rem,2.4vw,2rem)] font-medium tracking-tight text-ink"
-              >
-                <span className="relative truncate">
-                  <RollText>talhagulsher7782@gmail.com</RollText>
-                  <span className="absolute -bottom-1 left-0 h-px w-full origin-right scale-x-0 bg-ink transition-transform duration-700 ease-expo group-hover:origin-left group-hover:scale-x-100" />
-                </span>
-                <ArrowUpRight size={22} className="shrink-0 transition-transform duration-700 ease-expo group-hover:rotate-45" />
-              </a>
-            </motion.div>
+              <div>
+                <span className="label">(Email)</span>
+                <a
+                  href={SOCIALS.email}
+                  className="group mt-4 flex items-center gap-3 text-[clamp(1.25rem,2.4vw,2rem)] font-medium tracking-tight text-ink"
+                >
+                  <span className="truncate underline decoration-ink/20 underline-offset-[6px] transition-colors duration-200 group-hover:decoration-ink">{EMAIL}</span>
+                  <ArrowUpRight size={22} aria-hidden className="shrink-0" />
+                </a>
+                <CopyEmail />
+              </div>
 
-            <motion.div {...rise(0.1)} className="mt-12 sm:mt-0 lg:mt-12">
-              <span className="label">(WhatsApp)</span>
-              <a href="https://wa.me/923197895802" className="roll-group group mt-4 flex items-center gap-3 text-[clamp(1.25rem,2.4vw,2rem)] font-medium tracking-tight text-ink">
-                <RollText>+92 319 789 5802</RollText>
-                <ArrowUpRight size={22} className="shrink-0 transition-transform duration-700 ease-expo group-hover:rotate-45" />
-              </a>
-            </motion.div>
+              <div className="mt-12 sm:mt-0 lg:mt-12">
+                <span className="label">(WhatsApp)</span>
+                <ExternalLink
+                  href="https://wa.me/923197895802"
+                  className="group mt-4 flex items-center gap-3 text-[clamp(1.25rem,2.4vw,2rem)] font-medium tracking-tight text-ink"
+                >
+                  <span className="underline decoration-ink/20 underline-offset-[6px] transition-colors duration-200 group-hover:decoration-ink">+92 319 789 5802</span>
+                  <ArrowUpRight size={22} aria-hidden className="shrink-0" />
+                </ExternalLink>
+              </div>
             </div>
 
-            <motion.div {...rise(0.2)} className="mt-12 border-t border-line pt-8">
+            <div className="mt-12 border-t border-line pt-8">
               <p className="flex items-start gap-2.5 text-ink">
-                <span className="mt-2.5 h-1.5 w-1.5 shrink-0 animate-pulse-soft rounded-full bg-emerald-500" />
+                <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
                 Open to internships, freelance work &amp; collaborations.
               </p>
               <p className="mt-2 text-sm text-muted">I usually reply within a day.</p>
-            </motion.div>
-          </div>
+            </div>
+          </motion.div>
 
-          <motion.form {...rise(0.15)} onSubmit={handleSubmit(onSubmit)} className="lg:col-span-6 lg:col-start-7">
+          <motion.form {...reveal} onSubmit={handleSubmit(onSubmit)} noValidate aria-describedby="form-note" className="lg:col-span-6 lg:col-start-7">
+            <p id="form-note" className="text-sm text-muted">
+              All fields are required.
+            </p>
             <div className="space-y-6">
-              <Field id="name" index="01" label="What's your name?" error={errors.name} register={register} autoComplete="off" />
-              <Field id="email" index="02" label="Your email address" type="email" error={errors.email} register={register} autoComplete="off" />
-              <Field id="message" index="03" label="Tell me about your project" textarea rows={4} error={errors.message} register={register} />
+              <Field id="name" index="01" label="What's your name?" error={errors.name} register={register} autoComplete="name" />
+              <Field id="email" index="02" label="Your email address" type="email" error={errors.email} register={register} autoComplete="email" inputMode="email" />
+              <Field
+                id="message"
+                index="03"
+                label="Tell me about your project"
+                textarea
+                rows={4}
+                error={errors.message}
+                hint={messageLength < MIN_MESSAGE ? `At least ${MIN_MESSAGE} characters (${messageLength} so far).` : `${messageLength} characters.`}
+                register={register}
+              />
             </div>
 
             <div className="mt-12 flex items-center justify-between gap-6">
-              <p className="hidden max-w-[16rem] text-xs leading-relaxed text-faint sm:block">
-                Your message goes straight to my inbox. No spam, ever.
-              </p>
-              <Magnetic strength={0.25} className="block w-full sm:inline-block sm:w-auto">
-                <button
-                  type="submit"
-                  disabled={!isValid || isSubmitting}
-                  className="roll-group btn-primary group w-full !px-8 !py-4 disabled:cursor-not-allowed disabled:opacity-30 sm:w-auto"
-                >
-                  <span className="absolute inset-0 origin-bottom scale-y-0 bg-accent transition-transform duration-700 ease-expo group-enabled:group-hover:scale-y-100" />
-                  {isSubmitting ? (
-                    <span className="relative h-4 w-4 animate-spin rounded-full border-2 border-background/30 border-t-background" />
-                  ) : (
-                    <>
-                      <span className="relative"><RollText>Send message</RollText></span>
-                      <ArrowUpRight size={16} className="relative transition-transform duration-700 ease-expo group-hover:rotate-45" />
-                    </>
-                  )}
-                </button>
-              </Magnetic>
+              <p className="hidden max-w-[16rem] text-xs leading-relaxed text-muted sm:block">Your message goes straight to my inbox. No spam, ever.</p>
+              <button type="submit" disabled={isSubmitting} aria-busy={isSubmitting} className="btn-primary w-full !px-8 !py-4 disabled:cursor-wait disabled:opacity-70 sm:w-auto">
+                {isSubmitting ? (
+                  <>
+                    <span aria-hidden className="h-4 w-4 animate-spin rounded-full border-2 border-background/30 border-t-background" />
+                    Sending…
+                  </>
+                ) : (
+                  <>
+                    Send message <ArrowUpRight size={16} aria-hidden />
+                  </>
+                )}
+              </button>
             </div>
           </motion.form>
         </div>
       </div>
 
+      {/* Screen-reader announcement of the result */}
+      <p aria-live="polite" className="sr-only">
+        {toast?.msg}
+      </p>
+
       <AnimatePresence>
         {toast && (
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            transition={{ duration: 0.6, ease: EASE }}
-            className="fixed bottom-24 left-4 right-4 z-[80] flex items-center gap-3 rounded-full border border-line bg-surface/95 px-5 py-3.5 text-sm text-ink shadow-2xl backdrop-blur-xl md:bottom-8 md:left-auto md:right-8"
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed bottom-24 left-4 right-4 z-[80] flex items-start gap-3 rounded-2xl border border-line bg-surface/95 py-3.5 pl-5 pr-3 text-sm text-ink shadow-2xl backdrop-blur-xl md:bottom-8 md:left-auto md:right-8 md:max-w-md"
           >
-            {toast.type === "success" ? <CheckCircle2 size={18} className="text-emerald-600" /> : <AlertCircle size={18} className="text-rose-600" />}
-            {toast.msg}
+            {toast.type === "success" ? (
+              <CheckCircle2 size={18} aria-hidden className="mt-0.5 shrink-0 text-emerald-600" />
+            ) : (
+              <AlertCircle size={18} aria-hidden className="mt-0.5 shrink-0 text-rose-600" />
+            )}
+            <p className="flex-1">{toast.msg}</p>
+            <button onClick={() => setToast(null)} aria-label="Dismiss message" className="-my-1 rounded-full p-1.5 text-muted transition-colors duration-200 hover:bg-ink/5 hover:text-ink">
+              <X size={16} aria-hidden />
+            </button>
           </motion.div>
         )}
       </AnimatePresence>

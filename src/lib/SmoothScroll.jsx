@@ -16,12 +16,13 @@ export default function SmoothScroll({ children, enabled = true }) {
     if (reduced) return;
 
     const instance = new Lenis({
-      duration: 1.25,
+      // Slow, weighty glide: long duration + expo-out settle
+      duration: 1.6,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.4,
-      anchors: { offset: -40 },
+      wheelMultiplier: 0.75,
+      touchMultiplier: 1.2,
+      anchors: { offset: -40, duration: 1.8 },
     });
     setLenis(instance);
 
