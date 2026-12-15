@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useAnimationFrame, useMotionValue, useScroll, useSpring, useTransform, useVelocity } from "framer-motion";
+import { motion, useAnimationFrame, useMotionValue, useScroll, useTransform } from "framer-motion";
 
 const wrap = (min, max, v) => {
   const range = max - min;
@@ -7,40 +7,18 @@ const wrap = (min, max, v) => {
 };
 
 /**
- * A row that drifts slowly and picks up a little speed with scroll velocity.
- * Eases to a near-stop on hover, and stays still for reduced-motion users.
+ * A row that drifts slowly on its own and is pushed along by scrolling:
+ * scroll down and it slides forward, scroll up and it slides back.
+ * Works the same for a mouse wheel, trackpad or a finger on a phone.
+ * Eases to a near-stop under a mouse cursor; stays still for reduced-motion users.
  */
 function VelocityRow({ children, baseVelocity = 1 }) {
-  // Touch screens: a plain CSS loop (no hover state that can get stuck)
-  const [touch] = useState(() => typeof window !== "undefined" && !window.matchMedia("(hover: hover) and (pointer: fine)").matches);
-  if (touch) return <CssRow baseVelocity={baseVelocity}>{children}</CssRow>;
-  return <JsRow baseVelocity={baseVelocity}>{children}</JsRow>;
-}
-
-function CssRow({ children, baseVelocity }) {
-  return (
-    <div className="flex overflow-hidden whitespace-nowrap">
-      <div
-        className="flex flex-nowrap animate-marquee will-change-transform"
-        style={{ "--marquee-duration": `${Math.round(45 / Math.abs(baseVelocity))}s`, animationDirection: baseVelocity < 0 ? "normal" : "reverse" }}
-      >
-        {[0, 1, 2, 3].map((k) => (
-          <div key={k} className="flex shrink-0 items-center">
-            {children}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function JsRow({ children, baseVelocity }) {
-  const baseX = useMotionValue(0);
+  const trackRef = useRef(null);
+  const baseX = useMotionValue(0); // position in % of the track width
   const { scrollY } = useScroll();
-  const smooth = useSpring(useVelocity(scrollY), { damping: 50, stiffness: 300 });
-  const factor = useTransform(smooth, [0, 1000], [0, 2], { clamp: false });
   const x = useTransform(baseX, (v) => `${wrap(-25, -50, v)}%`);
-  const direction = useRef(1);
+  const lastY = useRef(null);
+  const direction = useRef(1); // flips with the last scroll direction
   const hovered = useRef(false);
   const speed = useRef(1);
   const [still, setStill] = useState(false);
@@ -49,12 +27,18 @@ function JsRow({ children, baseVelocity }) {
 
   useAnimationFrame((_, delta) => {
     if (still) return;
-    speed.current += ((hovered.current ? 0.15 : 1) - speed.current) * 0.06; // silky slow-down on hover
+    const y = scrollY.get();
+    const dy = lastY.current === null ? 0 : y - lastY.current;
+    lastY.current = y;
+    if (dy > 0) direction.current = 1;
+    else if (dy < 0) direction.current = -1;
+
+    speed.current += ((hovered.current ? 0.15 : 1) - speed.current) * 0.06; // silky slow-down under the mouse
+    // 1) gentle constant drift
     let move = direction.current * baseVelocity * speed.current * (delta / 1000);
-    const f = factor.get();
-    if (f < 0) direction.current = -1;
-    else if (f > 0) direction.current = 1;
-    move += direction.current * move * f;
+    // 2) scroll-linked push: ~0.6px of marquee travel per px scrolled
+    const width = trackRef.current?.offsetWidth || 1;
+    move += Math.sign(baseVelocity) * ((dy * 0.6) / width) * 100;
     baseX.set(baseX.get() + move);
   });
 
@@ -64,7 +48,7 @@ function JsRow({ children, baseVelocity }) {
       onPointerEnter={(e) => e.pointerType === "mouse" && (hovered.current = true)}
       onPointerLeave={() => (hovered.current = false)}
     >
-      <motion.div style={{ x }} className="flex flex-nowrap will-change-transform">
+      <motion.div ref={trackRef} style={{ x }} className="flex flex-nowrap will-change-transform">
         {[0, 1, 2, 3].map((k) => (
           <div key={k} className="flex shrink-0 items-center">
             {children}

@@ -33,7 +33,6 @@ export default {
         kenburns: "kenburns 16s ease-in-out infinite alternate",
         float: "float 7s ease-in-out infinite",
         breathe: "breathe 6s ease-in-out infinite",
-        marquee: "marquee var(--marquee-duration, 40s) linear infinite",
       },
       keyframes: {
         "scroll-dot": {
@@ -51,10 +50,6 @@ export default {
         breathe: {
           "0%, 100%": { opacity: "0.65", transform: "scale(1)" },
           "50%": { opacity: "1", transform: "scale(1.06)" },
-        },
-        marquee: {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
         },
         "pulse-soft": {
           "0%, 100%": { opacity: "1", transform: "scale(1)" },
