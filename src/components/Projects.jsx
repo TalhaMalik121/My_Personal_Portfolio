@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, GraduationCap, LayoutGrid, Rows3 } from "lucide-react";
+import { ArrowUpRight, GraduationCap } from "lucide-react";
 import SectionHeading from "./ui/SectionHeading";
 import ExternalLink from "./ui/ExternalLink";
 import RollText from "./ui/RollText";
@@ -102,9 +102,9 @@ const projects = [
 ];
 
 const CATEGORY_COLOR = {
-  "AI/ML": "#7c3aed",
-  Web: "#0284c7",
-  Programming: "#d97706",
+  "AI/ML": "#b8862b",
+  Web: "#3d5a99",
+  Programming: "#2f7d6b",
 };
 
 const linksFor = (p) => {
@@ -136,47 +136,6 @@ function LinkPill({ href, label }) {
       <RollText>{label}</RollText>
       <ArrowUpRight size={12} aria-hidden />
     </ExternalLink>
-  );
-}
-
-/* ---------------- List view: index rows ---------------- */
-function ProjectIndex({ items }) {
-  return (
-    <ul className="border-b border-line">
-      {items.map((p, i) => (
-        <motion.li
-          key={p.name}
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 1, ease: EASE, delay: (i % 4) * 0.05 }}
-          className="group/row relative border-t border-line transition-colors duration-500 first:border-t-0 hover:bg-ink/[0.025]"
-        >
-          <ExternalLink href={mainLink(p)} aria-label={`${p.name}: ${mainLabel(p)}`} data-cursor="View" className="absolute inset-0 z-10 rounded-none" />
-          <span
-            aria-hidden
-            className="pointer-events-none absolute left-0 top-0 h-full w-0.5 origin-top scale-y-0 transition-transform duration-700 ease-expo group-hover/row:scale-y-100"
-            style={{ background: CATEGORY_COLOR[p.category] }}
-          />
-          <div className="relative grid grid-cols-12 items-center gap-6 py-8">
-            <span aria-hidden className="label col-span-1 pl-4">{String(i + 1).padStart(2, "0")}</span>
-            <div className="col-span-5 transition-transform duration-700 ease-expo group-hover/row:translate-x-3">
-              <h3 className="text-[clamp(1.5rem,2.35vw,2.35rem)] font-medium leading-[1.05] tracking-tightest text-ink">{p.name}</h3>
-              <p className="mt-2 max-w-lg text-sm text-muted">{p.desc}</p>
-            </div>
-            <div className="col-span-3">
-              <CategoryTag category={p.category} />
-              <p className="mt-2 font-mono text-[11px] text-muted">{p.tags.join(" · ")}</p>
-            </div>
-            <div className="col-span-3 flex flex-wrap justify-end gap-2">
-              {linksFor(p).map((l) => (
-                <LinkPill key={l.label} {...l} />
-              ))}
-            </div>
-          </div>
-        </motion.li>
-      ))}
-    </ul>
   );
 }
 
@@ -256,9 +215,9 @@ const FYP = {
 
 function FypVisual() {
   return (
-    <div className="relative flex h-full items-center justify-center overflow-hidden rounded-2xl bg-[#0f0c1d] p-3 sm:p-8 xl:min-h-[260px] xl:p-10">
-      <div aria-hidden className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[radial-gradient(closest-side,rgba(139,92,246,0.55),transparent)] blur-2xl" />
-      <div aria-hidden className="pointer-events-none absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgba(91,124,255,0.35),transparent)] blur-2xl" />
+    <div className="theme-dark relative flex h-full items-center justify-center overflow-hidden rounded-2xl bg-background p-3 sm:p-8 xl:min-h-[260px] xl:p-10">
+      <div aria-hidden className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[radial-gradient(closest-side,rgb(var(--accent-2)/0.5),transparent)] blur-2xl" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgb(var(--accent)/0.35),transparent)] blur-2xl" />
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_75%)]" />
 
       {/* browser frame */}
@@ -268,7 +227,7 @@ function FypVisual() {
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 1.3, ease: EASE, delay: 0.15 }}
         style={{ transformPerspective: 1200 }}
-        className="relative w-full overflow-hidden rounded-xl border border-white/10 bg-[#16132a] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)]">
+        className="relative w-full overflow-hidden rounded-xl border border-white/10 bg-surface shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)]">
         <div className="flex items-center gap-3 border-b border-white/10 px-3 py-2">
           <span aria-hidden className="flex gap-1.5">
             <span className="h-2 w-2 rounded-full bg-white/20" />
@@ -339,14 +298,8 @@ function FeaturedFYP() {
   );
 }
 
-const VIEWS = [
-  { id: "list", label: "List", icon: Rows3 },
-  { id: "grid", label: "Grid", icon: LayoutGrid },
-];
-
 export default function Projects() {
   const [filter, setFilter] = useState("All");
-  const [view, setView] = useState("list");
   const filtered = useMemo(() => (filter === "All" ? projects : projects.filter((p) => p.category === filter)), [filter]);
 
   return (
@@ -391,26 +344,6 @@ export default function Projects() {
               );
             })}
           </div>
-
-          <div role="group" aria-label="Layout" className="mb-3 hidden shrink-0 items-center gap-1 rounded-full border border-line p-1 lg:flex">
-            {VIEWS.map((v) => (
-              <button
-                key={v.id}
-                onClick={() => setView(v.id)}
-                aria-pressed={view === v.id}
-                className={cn(
-                  "relative flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs transition-colors duration-500",
-                  view === v.id ? "text-background" : "text-muted hover:text-ink"
-                )}
-              >
-                {view === v.id && (
-                  <motion.span layoutId="view-pill" aria-hidden className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", stiffness: 400, damping: 34 }} />
-                )}
-                <v.icon size={14} aria-hidden className="relative" />
-                <span className="relative">{v.label}</span>
-              </button>
-            ))}
-          </div>
         </div>
 
         <p role="status" className="sr-only">
@@ -418,24 +351,13 @@ export default function Projects() {
         </p>
 
         <motion.div
-          key={`${view}-${filter}`}
+          key={filter}
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: EASE }}
-          className={view === "grid" ? "pt-12" : "pt-12 lg:pt-0"}
+          className="pt-12"
         >
-          {view === "list" ? (
-            <>
-              <div className="hidden lg:block">
-                <ProjectIndex items={filtered} />
-              </div>
-              <div className="lg:hidden">
-                <ProjectGrid items={filtered} />
-              </div>
-            </>
-          ) : (
-            <ProjectGrid items={filtered} />
-          )}
+          <ProjectGrid items={filtered} />
         </motion.div>
       </div>
     </section>

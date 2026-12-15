@@ -48,7 +48,7 @@ function ServiceCard({ service, index, total, progress }) {
       className={`card-premium relative origin-top overflow-hidden rounded-3xl ${last ? "" : "mb-5 lg:mb-[14vh]"}`}
     >
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-ink/10 to-transparent" />
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_100%_0%,rgba(132,154,255,0.08),transparent_70%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_100%_0%,rgb(var(--accent)/0.08),transparent_70%)]" />
 
       <span className="label absolute right-7 top-[2.6rem] z-10 lg:right-12 lg:top-[4.1rem]">
         {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
@@ -85,7 +85,7 @@ export default function Services() {
   const { scrollYProgress } = useScroll({ target: containerRef, offset: ["start start", "end end"] });
   return (
     <section id="services" className="theme-dark relative mx-2 scroll-mt-20 overflow-clip rounded-[2rem] bg-background py-16 lg:mx-4 lg:rounded-[3rem] lg:py-28">
-      <div aria-hidden className="pointer-events-none absolute -top-48 left-1/2 h-[34rem] w-[60rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(91,124,255,0.16),transparent)] blur-2xl" />
+      <div aria-hidden className="pointer-events-none absolute -top-48 left-1/2 h-[34rem] w-[60rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(var(--accent)/0.16),transparent)] blur-2xl" />
       <div className="container-x">
         <SectionHeading
           index="04"

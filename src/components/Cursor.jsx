@@ -64,6 +64,8 @@ export default function Cursor() {
 
   if (!enabled) return null;
 
+  const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim().split(/\s+/).join(",") || "51,85,255";
+
   const active = mode.type !== "default";
 
   return (
@@ -78,8 +80,8 @@ export default function Cursor() {
           height: active ? 12 : 8,
           opacity: visible ? 1 : 0,
           scale: down ? 0.7 : 1,
-          backgroundColor: active ? "#3355ff" : "#ffffff",
-          boxShadow: active ? "0 0 0 4px rgba(51,85,255,0.16)" : "0 0 0 0px rgba(51,85,255,0)",
+          backgroundColor: active ? `rgb(${accent})` : "#ffffff",
+          boxShadow: active ? `0 0 0 4px rgba(${accent},0.18)` : `0 0 0 0px rgba(${accent},0)`,
         }}
         transition={{ type: "spring", stiffness: 500, damping: 32 }}
       />

@@ -1,5 +1,4 @@
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import ExternalLink from "./ui/ExternalLink";
 import RollText from "./ui/RollText";
@@ -12,12 +11,9 @@ const links = [
 ];
 
 export default function Footer() {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
-  const wordY = useTransform(scrollYProgress, [0, 1], ["40%", "0%"]);
   return (
-    <footer ref={ref} className="theme-dark relative z-10 mx-2 mb-2 overflow-hidden rounded-[2rem] bg-background pb-10 pt-20 md:mx-4 md:mb-4 md:rounded-[3rem] md:pb-8 md:pt-32">
-      <div aria-hidden className="pointer-events-none absolute -bottom-40 left-1/2 h-[30rem] w-[70rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(91,124,255,0.18),transparent)] blur-2xl" />
+    <footer className="theme-dark relative z-10 mx-2 mb-2 overflow-hidden rounded-[2rem] bg-background pb-10 pt-20 md:mx-4 md:mb-4 md:rounded-[3rem] md:pb-8 md:pt-32">
+      <div aria-hidden className="pointer-events-none absolute -bottom-40 left-1/2 h-[30rem] w-[70rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(var(--accent)/0.20),transparent)] blur-2xl" />
       <div className="container-x relative">
         <div className="flex flex-col items-start justify-between gap-12 md:flex-row md:items-center">
           <motion.h2 {...reveal} className="text-[clamp(2.5rem,6vw,5.5rem)] font-medium leading-[0.95] tracking-tightest">
@@ -38,18 +34,7 @@ export default function Footer() {
           </a>
         </div>
 
-        {/* Wordmark */}
-        <div className="mt-20 overflow-hidden md:mt-28">
-          <motion.p
-            aria-hidden
-            style={{ y: wordY }}
-            className="text-dim select-none whitespace-nowrap text-center text-[27vw] font-semibold leading-[0.8] tracking-tightest md:text-[15.5vw] xl:text-[13.5rem]"
-          >
-            Talha<span className="text-faint">.</span>
-          </motion.p>
-        </div>
-
-        <div className="mt-10 grid gap-6 border-t border-line pt-6 text-xs text-muted md:grid-cols-3 md:items-center">
+        <div className="mt-20 grid gap-6 border-t border-line pt-6 text-xs text-muted md:grid-cols-3 md:items-center">
           <p className="flex items-center gap-3">
             <img src="/logo.svg" alt="" width="24" height="24" className="h-6 w-6 rounded-md ring-1 ring-white/10" />© {new Date().getFullYear()} Muhammad
             Talha. All rights reserved.

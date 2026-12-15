@@ -2,38 +2,44 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ---------- Palette ----------
-   Warm ivory paper with soft-black ink; any element with .theme-dark
-   flips every token for itself and its children. */
+/* ---------- Palette: Navy & Gold ----------
+   Warm cream paper with deep navy ink and a burnished-gold accent; any
+   element with .theme-dark flips to midnight navy with champagne gold. */
 :root {
-  --bg: 244 242 237;
-  --surface: 251 250 247;
-  --elevated: 236 233 226;
-  --ink: 14 13 18;
-  --muted: 74 72 81;      /* #4A4851 · ~8:1 on paper */
-  --faint: 112 109 118;   /* #706D76 · ~4.6:1, still readable */
-  --accent: 45 75 255;    /* #2D4BFF electric blue */
-  --line: rgba(24, 20, 14, 0.12);
-  --display-from: #0e0d12;
-  --display-mid: #1b1a20;
-  --display-to: #3a3941;
-  --dim-from: #8d8b93;
-  --dim-to: #b9b6bd;
+  --bg: 236 231 220;          /* #ECE7DC deeper warm sand */
+  --surface: 245 241 233;
+  --elevated: 226 219 205;
+  --ink: 15 29 58;            /* #0F1D3A deep navy */
+  --muted: 56 67 94;          /* #38435E · ~8.5:1 */
+  --faint: 92 102 126;        /* #5C667E · ~4.7:1 */
+  --accent: 134 94 22;        /* #865E16 burnished gold · ~4.6:1 */
+  --accent-2: 43 72 150;      /* navy-blue for secondary glows */
+  --line: rgba(15, 29, 58, 0.14);
+  --display-from: #0f1d3a;
+  --display-mid: #0f1d3a;
+  --display-to: #1c2d55;      /* near-solid deep navy */
+  --dim-from: #8a93a6;
+  --dim-to: #b8bfcc;
+  --gold-from: #b08128;       /* gradient for highlighted words */
+  --gold-to: #6c4914;
 }
 .theme-dark {
-  --bg: 13 13 15;
-  --surface: 21 21 24;
-  --elevated: 30 30 34;
-  --ink: 243 241 236;
-  --muted: 170 168 176;
-  --faint: 128 126 134;
-  --accent: 140 160 255;
-  --line: rgba(255, 255, 255, 0.12);
+  --bg: 7 14 32;              /* #070E20 deeper midnight navy */
+  --surface: 13 23 48;
+  --elevated: 20 33 62;
+  --ink: 246 241 229;         /* warm ivory text */
+  --muted: 172 181 201;
+  --faint: 122 133 158;
+  --accent: 228 186 98;       /* #E4BA62 champagne gold */
+  --accent-2: 96 128 214;
+  --line: rgba(255, 255, 255, 0.10);
   --display-from: #ffffff;
-  --display-mid: #e4e2e7;
-  --display-to: #a3a1a9;
-  --dim-from: #6f6d75;
-  --dim-to: #3c3b41;
+  --display-mid: #f1e8d4;
+  --display-to: #cbb88a;
+  --dim-from: #4a5779;
+  --dim-to: #24304d;
+  --gold-from: #f3d592;
+  --gold-to: #c99a45;
   color: rgb(var(--ink));
   color-scheme: dark;
 }
@@ -58,7 +64,7 @@
 
   ::-webkit-scrollbar { width: 6px; }
   ::-webkit-scrollbar-track { background: rgb(var(--bg)); }
-  ::-webkit-scrollbar-thumb { background: #cdc9c1; border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb { background: rgb(var(--faint) / 0.6); border-radius: 9999px; }
 
   ::selection { background: rgb(var(--accent)); color: #fff; }
 
@@ -139,7 +145,13 @@
     font-weight: 400;
     letter-spacing: -0.015em;
     padding-right: 0.06em;
-    color: rgb(var(--ink));
+    /* burnished-gold gradient: the palette's signature */
+    background-image: linear-gradient(100deg, var(--gold-from), var(--gold-to));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   /* Hairline card: 1px border + top inner highlight + soft layered shadow */

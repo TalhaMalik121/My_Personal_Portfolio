@@ -16,9 +16,10 @@ function Portrait() {
           alt="Portrait of Muhammad Talha, AI Engineer and Software Engineer"
           loading="lazy"
           style={{ y, scale: 1.18 }}
-          className="absolute inset-0 h-full w-full object-cover object-[50%_12%] grayscale transition-[filter] duration-[1.2s] ease-expo group-hover:grayscale-0 md:object-[50%_25%] [@media(hover:none)]:grayscale-0"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_12%] md:object-[50%_25%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+        {/* light shade only behind the caption */}
+        <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/40 to-transparent" />
         <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">
           <span className="label !text-white">Muhammad Talha</span>
           <span className="label !text-white/70">CS Undergraduate</span>
